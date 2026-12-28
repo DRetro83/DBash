@@ -2,7 +2,7 @@
    The first of the shared app files (see js/README.md for all of them). They run in a normal browser
    as a preview (demo.js) and inside the DBash app, where real.js swaps in the real backend.
    Most names in the code are Dutch (regel = line, voerUit = run, vraagAI = ask the AI). */
-const DBASH_VERSIE='0.4.5';
+const DBASH_VERSIE='0.4.6';
 const DBASH_REPO='DRetro83/DBash';   // GitHub owner/repo: used for "update DBash" (change it here if the repo moves)
 const $=id=>document.getElementById(id);
 const out=$('out');

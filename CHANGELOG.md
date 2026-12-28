@@ -2,6 +2,10 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.6
+
+The same as 0.4.5: its release could not be built because the tag pointed at the wrong commit.
+
 ## 0.4.5
 
 - **Update all models at once:** **⤓ N** at 💬 → Models, or type `models update`. One question, then they download one after the other; each old file still goes to old/.
