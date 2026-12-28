@@ -27,5 +27,5 @@ cat "$T/payload.tgz" >> "dist/dbash-$VERSION.sh"
 chmod +x "dist/dbash-$VERSION.sh"
 cp scripts/dbash-get-models.sh dist/
 
-(cd dist && sha256sum "dbash-$VERSION.sh" "Glyph Bash-$VERSION-x86_64.AppImage" dbash-get-models.sh > SHA256SUMS)
+(cd dist && sha256sum "dbash-$VERSION.sh" "DBash-$VERSION-x86_64.AppImage" dbash-get-models.sh > SHA256SUMS)
 echo "Done:"; ls -la dist
