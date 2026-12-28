@@ -2,6 +2,10 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.10
+
+- **No more green flash at start:** the screen stays plain until the loading screen is there, the basic colours are now those of the Glyph Bash theme (they were green until your settings were read), and the window starts dark instead of white.
+
 ## 0.4.9
 
 - **More recommended models** under `hf`: Qwen3.8 27B (smartest that fits on the GPU), Devstral Small 2 (programming, HTML) and Qwen4 35B-A3B (strongest for code).

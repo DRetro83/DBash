@@ -2,7 +2,8 @@
    (terminal, AI engine, model, backup, lessons, updates), about 2 seconds at start.
    Any key or click skips it. Off: ⚙ → LOOK → "Loading screen at start". Loaded last. */
 (function () {
-  if (S.splash === false) return;
+  const klaar = () => document.documentElement.classList.remove('opstart');
+  if (S.splash === false) { klaar(); return }
   const ECHT = !!window.__TAURI__;
   const t0 = Date.now();
 
@@ -38,6 +39,7 @@
   el.innerHTML = logoSvg('GLYPH BASH') + `<div class="spver">version ${DBASH_VERSIE} · <span id="sppad">${ECHT ? '' : '/home/you'}</span></div><div class="splijst"></div><div class="spbalk"><i></i></div><div class="spvoet"><span class="spstat">checking<span class="spknip">_</span></span><span>Press any key to skip</span></div>`;
   const lijst = el.querySelector('.splijst'), balk = el.querySelector('.spbalk i'), stat = el.querySelector('.spstat');
   (document.querySelector('.screen') || document.body).appendChild(el);
+  klaar();   // the loading screen covers everything now
 
   let weg = false;
   function sluit() {

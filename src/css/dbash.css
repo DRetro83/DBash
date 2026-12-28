@@ -1,6 +1,7 @@
 /* Glyph Bash look: retro terminal themes, panels, cards. */
 :root{
-  --bg:#050a05; --fg:#33ff66; --dim:#1a8c38; --accent:#aaffbb; --glow:rgba(51,255,102,.55);
+  /* the Glyph Bash theme, so nothing green flashes before the settings are read */
+  --bg:#24201c; --fg:#d8c8a8; --dim:#8a7a62; --accent:#e0b030; --glow:rgba(216,200,168,.12); --bezel:#3a342c;
   --font:'IBM Plex Mono',monospace; --size:17px;
 }
 *{box-sizing:border-box}
@@ -410,3 +411,7 @@ input[type=checkbox]:focus-visible{outline:1px dashed var(--accent);outline-offs
 /* UPDATE ALL under the Models header */
 .upall-knop{display:block;width:calc(100% - 16px);margin:4px 8px 6px;padding:5px 8px;background:transparent;border:1px solid var(--accent);color:var(--accent);font:inherit;font-size:.85em;letter-spacing:.08em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .upall-knop:hover{background:var(--accent);color:var(--bg)}
+
+/* At start: a plain cover until the loading screen is there (or the app is ready), so the terminal
+   does not flash for a moment before the loading screen. */
+html.opstart body::before{content:'';position:fixed;inset:0;background:#24201c;z-index:99999}
