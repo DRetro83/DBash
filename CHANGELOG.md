@@ -4,6 +4,7 @@ The release workflow uses the section of a version as its release notes, and DBa
 
 ## 0.4.7
 
+- **Gemma 4 12B is recommended** under `hf` (and in dbash-get-models.sh, also in its Enter set): everyday chat and writing, good in Dutch, fast.
 - **UPDATE ALL is a clear button now:** its own line under Models in 💬, with the number of models and the size (e.g. "⤓ UPDATE ALL (3 · 16.3 GB)"). Before, a small ⤓ and the number were squeezed into the header over the sizes.
 
 ## 0.4.6

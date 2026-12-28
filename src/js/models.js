@@ -110,6 +110,7 @@ const HF_VERTROUWD=['unsloth','bartowski','ggml-org','lmstudio-community','Qwen'
 const AANBEVOLEN=[
   ['Gemma 4 26B-A4B','gemma-4-26b-a4b-it',['qat.*q4_0','IQ4_XS','Q4_K_M'],14.5,'newest all-rounder, fast (MoE), strong for its size'],
   ['gpt-oss 20B','gpt-oss-20b',['mxfp4','Q4_K_M'],14.5,'reasoning and tools, fast (MoE)'],
+  ['Gemma 4 12B','gemma-4-12b-it',['qat.*q4_0','Q5_K_M','Q4_K_M'],11,'everyday chat and writing, good in Dutch, fast; room for a long chat'],
   ['Qwen3 14B','qwen3-14b',['Q5_K_M','Q4_K_M'],11.5,'dense model, leaves room for a long chat'],
   ['Devstral Small','devstral-small',['Q4_K_M','IQ4_XS'],14.5,'best for programming'],
   ['Qwen3.5 4B','qwen3.5-4b',['Q5_K_M','Q4_K_M'],4,'small and very fast, for quick questions']];

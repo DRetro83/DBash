@@ -15,6 +15,7 @@ VERTROUWD="unsloth bartowski ggml-org lmstudio-community Qwen mistralai google m
 AANBEVOLEN=(
   "Gemma 4 26B-A4B|gemma-4-26b-a4b-it|qat.*q4_0 IQ4_XS Q4_K_M|14.5|newest all-rounder, fast (MoE), strong for its size"
   "gpt-oss 20B|gpt-oss-20b|mxfp4 Q4_K_M|14.5|reasoning and tools, fast (MoE)"
+  "Gemma 4 12B|gemma-4-12b-it|qat.*q4_0 Q5_K_M Q4_K_M|11|everyday chat and writing, good in Dutch, fast; room for a long chat"
   "Qwen3 14B|qwen3-14b|Q5_K_M Q4_K_M|11.5|dense model, leaves room for a long chat"
   "Devstral Small|devstral-small|Q4_K_M IQ4_XS|14.5|best for programming"
   "Qwen3.5 4B|qwen3.5-4b|Q5_K_M Q4_K_M|4|small and very fast, for quick questions"
@@ -110,7 +111,7 @@ echo
 echo "  0) llamafile engine (newest)  — needed for .gguf models"
 i=1; for x in "${AANBEVOLEN[@]}"; do IFS='|' read -r n w pats mx u <<<"$x"; printf "  %d) %-18s %s\n" "$i" "$n" "${d}$u${r}"; i=$((i+1)); done
 echo
-echo "  Enter = recommended set: ${b}0 1 3${r} (engine + Gemma 4 + Qwen3 14B)"
+echo "  Enter = recommended set: ${b}0 1 3${r} (engine + Gemma 4 26B + Gemma 4 12B)"
 read -r -p "Your choice (e.g. 0 1 3, or all): " keus
 [ -z "$keus" ] && keus="0 1 3"
 [ "$keus" = "all" ] && keus="0 $(seq -s ' ' 1 ${#AANBEVOLEN[@]})"
