@@ -31,6 +31,7 @@ const HULP=`Commands:
   explain <cmd>  let the AI explain a command part by part
   backup         save settings, chats, book and aliases to one file
   models         list your models · use <nr> to switch
+  models update  update every model that has an update (one question)
   updates        check models and downloads for updates
   wizard         run the setup wizard again
   points         show the active ⟲ BACKUP
@@ -75,7 +76,7 @@ out.addEventListener('keydown',e=>{
 const CKEY='dbash-cmdhist';
 let cmdHist=[];try{cmdHist=JSON.parse(opslag.get(CKEY)||'[]')}catch(e){}
 let histPos=-1,histConcept='';
-const AANVUL=['hf ','hf best','learn','role coach','role free','role explain','role teacher','memory','run ','log','backup','explain ','alias','unalias ','upgrade','book','book ','!read ','!open ','wizard','models','updates','use ','help','clear','settings','new','chats','list','history','downloads','points','open ','search ','?','!web ','!get ',
+const AANVUL=['hf ','hf best','models update','learn','role coach','role free','role explain','role teacher','memory','run ','log','backup','explain ','alias','unalias ','upgrade','book','book ','!read ','!open ','wizard','models','updates','use ','help','clear','settings','new','chats','list','history','downloads','points','open ','search ','?','!web ','!get ',
   '!systemctl status ','!sudo systemctl restart ','!sudo apt install ','!sudo apt update','!sudo apt upgrade','!apt search ','!bluetoothctl show','!ls','!uname -a','!cat /etc/os-release','!journalctl -b -p err'];
 inp.addEventListener('keydown',e=>{
   if((e.key==='ArrowUp'||e.key==='ArrowDown')&&!inp.value.includes('\n')){
@@ -153,6 +154,7 @@ inp.addEventListener('keydown',async e=>{
   else if(v==='log'){const l=laadLog();if(!l.length)regel('Nothing run yet.');l.slice(0,25).reverse().forEach(x=>regel(datumTekst(x.tijd)+'  '+(x.ok?'✓':'✗')+'  '+RISICO_NAAM[x.r].padEnd(6)+' '+(x.punt?('#'+x.punt).padEnd(4):'    ')+x.c,x.ok?(x.r==='safe'?'l-sys':'l-warn'):'l-err'))}
   else if(v==='backup'){maakBackup()}
   else if(/^explain\s+/.test(v)){const c=v.replace(/^explain\s+/,'').replace(/^!/,'');inp.disabled=true;await legUit(c);inp.disabled=false;inp.focus()}
+  else if(v==='models update'||v==='update models'||v==='models update all')updateAll();
   else if(v==='models'){regel('Models in '+S.mmap+':','c-info');laadModellen().forEach((m,i)=>regel(String(i+1).padStart(2)+'. '+(m.naam===S.model?'● ':'  ')+bestand(m)+'  '+grootte(m.gb)+'  '+(past(m.gb)?'GPU ✓':'part CPU')+(m.bron==='manual'?'  manual':'')+(m.klaar?'  ⇪ ready':m.update?'  ↑ update':''),m.naam===S.model?'c-acc':'l-sys'))}
   else if(/^use\s+\d+$/.test(v)){const m=laadModellen()[+v.split(/\s+/)[1]-1];m?wisselModel(m.naam):regel('Model not found.','l-err')}
   else if(v==='wizard')wizard(0);

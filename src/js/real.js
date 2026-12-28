@@ -226,24 +226,38 @@
     return { gevonden, gecheckt, fouten };
   };
   // UPDATE: the old file goes to old/ first (so you can go back), then the new one is downloaded
-  window.updateModel = async function (naam) {
-    const m = laadModellen().find(x => x.naam === naam); if (!m || !m.hfUpd || !m.pad) { regel('No update information for ' + naam + '. Click ⟳ at Models first.', 'l-warn'); return }
+  window.updateModel = async function (naam, vraag = true) {
+    const m = laadModellen().find(x => x.naam === naam); if (!m || !m.hfUpd || !m.pad) { regel('No update information for ' + naam + '. Click ⟳ at Models first.', 'l-warn'); return false }
     const bestand = m.pad.split('/').pop(), map = m.pad.slice(0, -bestand.length - 1);
-    const a = await vraagJN('Update ' + naam + ' (' + gb(m.hfUpd.size) + ' from ' + m.hfUpd.repo + ')? The old file goes to old/. [y/N] ', { keys: [...JA, ...NEE], def: 'n' });
-    if (!JA.includes(a)) { regel('   not updated', 'l-sys'); return }
-    const vrij = await schijfVrij(map); if (vrij !== null && vrij < m.hfUpd.size + 2e9) { regel('✗ Not enough free space (' + gb(vrij) + ' free).', 'l-err'); return }
+    if (vraag) {
+      const a = await vraagJN('Update ' + naam + ' (' + gb(m.hfUpd.size) + ' from ' + m.hfUpd.repo + ')? The old file goes to old/. [y/N] ', { keys: [...JA, ...NEE], def: 'n' });
+      if (!JA.includes(a)) { regel('   not updated', 'l-sys'); return false }
+    } else regel('⤓ ' + naam + ' (' + gb(m.hfUpd.size) + ')', 'c-info');
+    const vrij = await schijfVrij(map); if (vrij !== null && vrij < m.hfUpd.size + 2e9) { regel('✗ Not enough free space (' + gb(vrij) + ' free).', 'l-err'); return false }
     const mv = await T('run_command', { cmd: 'mkdir -p ' + shq(map + '/old') + ' && mv -f ' + shq(m.pad) + ' ' + shq(map + '/old/' + bestand), detachAfter: null, password: null }).catch(e => ({ code: 1, stderr: String(e) }));
     if (mv.code !== 0) { regel('✗ Could not move the old file to old/: ' + (mv.stderr || '').trim(), 'l-err'); return }
     const url = hfBase() + '/' + m.hfUpd.repo + '/resolve/main/' + m.hfUpd.pad.split('/').map(encodeURIComponent).join('/') + '?download=true';
     const ok = await dlMetBalk(url, bestand);
     if (!ok) {
       await T('run_command', { cmd: 'mv -f ' + shq(map + '/old/' + bestand) + ' ' + shq(m.pad), detachAfter: null, password: null }).catch(() => {});
-      regel('   The old version is back in place.', 'l-sys'); return;
+      regel('   The old version is back in place.', 'l-sys'); return false;
     }
     regel('✓ ' + naam + ' updated. The old version is in ' + map + '/old/ (delete it to free ' + gb(m.bytes || 0) + ').', 'l-ok');
     await scanModellen(false); zetModel(naam, x => { x.update = null; x.hfUpd = null; x.gecheckt = Date.now() });
     if (S.model === naam && aiKlaar) { const b = await vraagJN('Reload the AI with the new version now? [Y/n] ', { keys: [...JA, ...NEE], def: 'y' }); if (JA.includes(b)) wisselModel(naam) }
-    toonLijst();
+    toonLijst(); return true;
+  };
+  // ⤓ N at Models (or "models update"): every model with an update, one after the other, one question
+  window.updateAllModels = async function () {
+    const l = laadModellen().filter(m => m.update && m.hfUpd && m.pad);
+    if (!l.length) { regel('All models are up to date. (Click ⟳ at Models to check again.)', 'l-ok'); return }
+    const tot = l.reduce((a, m) => a + (m.hfUpd.size || 0), 0);
+    regel('Updates for: ' + l.map(m => m.naam).join(', '), 'l-sys');
+    const a = await vraagJN('Update all ' + l.length + ' models (' + gb(tot) + ' to download, one after the other)? Each old file goes to old/. [y/N] ', { keys: [...JA, ...NEE], def: 'n' });
+    if (!JA.includes(a)) { regel('   not updated', 'l-sys'); return }
+    let ok = 0;
+    for (const m of l) if (await window.updateModel(m.naam, false)) ok++;
+    regel((ok === l.length ? '✓ ' : '⚠ ') + ok + ' of ' + l.length + ' models updated.', ok === l.length ? 'l-ok' : 'l-warn');
   };
   window.activeerUpdate = () => {};
 

@@ -235,15 +235,18 @@ function toonModelSectie(box,zq){
   if(zq&&!l.length)return;
   const totaal=alleM.reduce((a,m)=>a+(+m.gb||0),0),oudGb=alleM.reduce((a,m)=>a+(m.oud||[]).reduce((x,o)=>x+o.gb,0),0);
   const r=document.createElement('div');r.className='map mmap';
-  r.innerHTML='<span class="pijl"></span><span class="mapico">'+CHIPICO+'</span><span class="naam">Models</span><span class="aantal"></span><button class="weg chk2 hf-knop" title="Find models on Hugging Face">🔍</button><button class="weg chk2 add-knop" title="Add a model file (.llamafile or .gguf)">＋</button><button class="weg chk2 upd-knop" title="Check for updates">⟳</button>';
+  r.innerHTML='<span class="pijl"></span><span class="mapico">'+CHIPICO+'</span><span class="naam">Models</span><span class="aantal"></span><button class="weg chk2 upall-knop" title="Update all models that have an update"></button><button class="weg chk2 add-knop" title="Add a model file (.llamafile or .gguf)">＋</button><button class="weg chk2 upd-knop" title="Check for updates">⟳</button>';
   r.querySelector('.pijl').textContent=S.mOpen?'▾':'▸';
   const upd=l.filter(m=>m.update).length;
-  r.querySelector('.aantal').textContent='('+l.length+' · '+grootte(totaal)+(upd?' · '+upd+'↑':'')+')';
+  r.querySelector('.aantal').textContent='('+l.length+' · '+grootte(totaal)+')';
+  // ⤓ N: update all N models in one go (only there when there are updates)
+  const ua=r.querySelector('.upall-knop');
+  if(upd){ua.textContent='⤓ '+upd;ua.onclick=e=>{e.stopPropagation();$('hpanel').classList.remove('open');updateAll();inp.focus()}}
+  else ua.remove();
   r.title=S.mmap+' · '+grootte(totaal)+(oudGb?' + old versions '+grootte(oudGb):'');
   r.onclick=()=>{S.mOpen=!S.mOpen;bewaar();toonLijst()};
   r.querySelector('.upd-knop').onclick=e=>{e.stopPropagation();checkUpdates(false)};
   r.querySelector('.add-knop').onclick=e=>{e.stopPropagation();$('modelbestand').click()};
-  r.querySelector('.hf-knop').onclick=e=>{e.stopPropagation();$('hpanel').classList.remove('open');hfBeste()};
   if(bezigMetCheck)r.querySelectorAll('.upd-knop').forEach(b=>b.classList.add('draai'));
   box.appendChild(r);
   if(!S.mOpen)return;
@@ -334,6 +337,14 @@ function updateModel(naam,auto=false){
     lijn.textContent='✓ Downloaded new '+naam+'  ·  ✓ checksum OK  ·  ✓ test start OK';lijn.className='l-ok';
     toonLijst();updateKaart(naam);
   })();
+}
+// every model with an update, one after the other (the app asks once; see real.js)
+async function updateAll(){
+  if(window.updateAllModels)return window.updateAllModels();
+  const l=laadModellen().filter(m=>m.update&&!m.bezig);
+  if(!l.length){regel('All models are up to date.','l-ok');return}
+  regel('⤓ Updating '+l.length+' model'+(l.length===1?'':'s')+' ('+grootte(l.reduce((a,m)=>a+(+m.gb||0),0))+')','c-info');
+  for(const m of l)updateModel(m.naam);
 }
 function updateKaart(naam){
   const k=regel('','l-ai');const c=document.createElement('span');c.className='updkaart';
@@ -455,7 +466,8 @@ async function checkUpdates(stil){
   if(S.mupd==='auto')laadModellen().filter(m=>m.update&&!m.klaar&&!m.bezig&&m.bron!=='manual'&&!/no longer/.test(m.update)).forEach(m=>updateModel(m.naam,true));
   if(!stil||gevonden){
     if(gevonden){const ms2=laadModellen().filter(m=>m.update),ds=laadDownloads().filter(d=>d.update);
-      ms2.forEach(m=>regel('↑ Model update: '+m.naam+' · '+m.update+'. Type  models  or click it in 💬 → Models.','l-warn'));
+      ms2.forEach(m=>regel('↑ Model update: '+m.naam+' · '+m.update+'.','l-warn'));
+      if(ms2.length)regel('   Type  models update  to update '+(ms2.length===1?'it':'all '+ms2.length)+', or click ⤓ at 💬 → Models.','l-sys');
       ds.forEach(d=>regel('↑ Download update: '+(d.bestand||d.naam||d.url)+' · '+d.update.tag,'l-warn'))}
     else if(gecheckt)regel('✓ Everything is up to date ('+gecheckt+' checked).','l-ok');
     else if(!fouten)regel('✓ Nothing to check: no models from Hugging Face and no downloads with a GitHub release.','l-ok');
