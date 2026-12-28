@@ -101,6 +101,7 @@ function nepBackend(log) {
           case 'model_status': return { running: false, ready: false, log_tail: '' };
           case 'fetch_url': {
             if (/\/api\/models\/me\/model\/tree/.test(a.url)) return { status: 200, url: a.url, content_type: 'application/json', body: JSON.stringify([{ type: 'file', path: 'Good-Model-Q4.gguf', size: 135, lfs: { size: w.NEP_GROOTTE || 1000 } }]) };
+            if (/\/api\/models\?author=/.test(a.url)) { const u = decodeURIComponent(/author=([^&]+)/.exec(a.url)[1]); const lijst = u === 'unsloth' ? [{ id: 'unsloth/Fresh-Model-GGUF', downloads: 5000, createdAt: new Date(Date.now() - 20 * 864e5).toISOString() }, { id: 'unsloth/Old-Model-GGUF', downloads: 90000, createdAt: '2024-01-01T00:00:00Z' }] : []; return { status: 200, url: a.url, content_type: 'application/json', body: JSON.stringify(lijst) } }
             if (/releases\/latest/.test(a.url)) return { status: 200, url: a.url, content_type: 'application/json', body: JSON.stringify(w.NEP_RELEASE || { tag_name: 'v0.4.0', assets: [] }) };
             return { status: 404, url: a.url, content_type: '', body: '' };
           }
@@ -199,7 +200,33 @@ test('app mode: a model update is only reported when the file on Hugging Face is
   assert.match(tekst(d), /Everything is up to date \(1 checked\)/, 'same size: no update, and your own model is not checked');
   w.NEP_GROOTTE = 2000;
   await typ(w, d, 'updates'); await wacht(600);
-  assert.match(tekst(d), /Model update: Good-Model-Q4 · a different file on Hugging Face/);
+  assert.match(tekst(d), /Model update: Good-Model-Q4 · changed on Hugging Face \(\+1 MB\)/);
   assert.ok(!/My-Own-Model ·/.test(tekst(d)));
+  assert.deepStrictEqual(fouten, []);
+});
+
+test('app mode: + next to the model buttons, hf new, and IGNORE for a model update', async () => {
+  const log = [];
+  const { w, d, fouten } = maak(nepBackend(log), { modelBron: { 'Good-Model-Q4': { repo: 'me/model', pad: 'Good-Model-Q4.gguf' } }, updstart: false });
+  w.NEP_MODELLEN = [];
+  await wacht(1200);
+  const knop = d.querySelector('#modelwissel .hfplus');
+  assert.ok(knop, 'there is a Hugging Face button in the footer');
+  assert.match(knop.textContent, /GET A MODEL/, 'without models it says so');
+  await typ(w, d, 'hf new'); await wacht(500);
+  assert.match(tekst(d), /unsloth\/Fresh-Model-GGUF/, 'a model of the last 3 months is shown');
+  assert.ok(!/Old-Model-GGUF/.test(tekst(d)), 'an old model is not');
+
+  w.NEP_MODELLEN = [{ naam: 'Good-Model-Q4', pad: '/home/tester/DBash/Models/Good-Model-Q4.gguf', gb: 0, bytes: 1000, soort: 'gguf', map: '~/DBash/Models' }];
+  w.NEP_GROOTTE = 3000000;
+  await typ(w, d, 'updates'); await wacht(600);
+  assert.match(tekst(d), /Model update: Good-Model-Q4 · changed on Hugging Face \(\+3 MB\)/);
+  assert.match(d.querySelector('#modelwissel .hfplus').textContent, /＋/, 'with a model it is a small +');
+  w.eval("modelInfo('Good-Model-Q4')"); await wacht(200);
+  const negeer = [...d.querySelectorAll('.updkaart button')].find(b => /IGNORE/.test(b.textContent));
+  assert.ok(negeer, 'the update card has IGNORE'); negeer.click(); await wacht(200);
+  await typ(w, d, 'updates'); await wacht(600);
+  const na = tekst(d).split('ignored (until')[1] || '';
+  assert.ok(!/Model update: Good-Model-Q4/.test(na), 'after IGNORE it is not reported again');
   assert.deepStrictEqual(fouten, []);
 });

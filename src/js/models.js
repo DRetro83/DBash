@@ -204,6 +204,23 @@ async function hfBeste(){
     hfRij(null,n+' · '+r.f.pad.split('/').pop(),gb(r.f.size)+' · '+r.repo.split('/')[0],[['⤓ DOWNLOAD',()=>hfDownload(r.repo,r.f)]],x);
   }
   regel('   Big models (13–15 GB) leave little room for the AI memory: use 8,000 or 16,000 tokens (⚙ → AI). Search more with: hf <words>','l-sys');
+  await hfNieuw(true);
+}
+// What is new: per well-known uploader its most downloaded GGUF repositories, only those made in the last 3 months.
+// (Hugging Face sorts by all-time downloads, so asking per uploader finds new models that a global list would hide.)
+async function hfNieuw(kort){
+  regel('✦ New on Hugging Face · popular GGUF models of the last 3 months, from well-known uploaders','c-info');
+  const grens=Date.now()-91*864e5;let alle=[],antwoord=0;
+  await Promise.all(HF_VERTROUWD.map(async u=>{try{const l=await hfJSON(hfBase()+'/api/models?author='+encodeURIComponent(u)+'&filter=gguf&sort=downloads&direction=-1&limit=25');antwoord++;alle=alle.concat(l)}catch(e){}}));
+  if(!antwoord){regel('✗ Hugging Face is not reachable right now.','l-err');return}
+  const nieuw=alle.filter(m=>m&&m.id&&m.createdAt&&new Date(m.createdAt).getTime()>grens&&!(m.gated&&m.gated!=='false')&&!/mmproj|draft|embed|rerank/i.test(m.id));
+  const gezien=new Set(),l=nieuw.sort((a,b)=>(b.downloads||0)-(a.downloads||0)).filter(m=>!gezien.has(m.id)&&gezien.add(m.id)).slice(0,kort?6:12);
+  if(!l.length){regel('   Nothing new from the well-known uploaders in the last 3 months.'+(alle.some(m=>m.createdAt)?'':' (Hugging Face did not say when models were made.)'),'l-sys');return}
+  const heb=laadModellen().map(m=>m.naam.toLowerCase());
+  l.forEach(m=>{const x=document.createElement('span');x.className='fit ja';x.textContent='✦ '+datumKort(new Date(m.createdAt).getTime());
+    const al=heb.some(n=>n.startsWith(m.id.split('/')[1].toLowerCase().replace(/-gguf$/,'')));
+    hfRij(null,m.id,'⤓ '+(m.downloads||0).toLocaleString()+(al?' · you have it':''),[['FILES',()=>hfBestandenLijst(m.id)]],x)});
+  regel('   FILES shows the sizes and whether they fit your GPU. Pick "-it" or "Instruct" models.'+(kort?' More: hf new':''),'l-sys');
 }
 async function hfVind(w,pats,max){
   let lijst;try{lijst=await hfJSON(hfBase()+'/api/models?search='+encodeURIComponent(w)+'&filter=gguf&sort=downloads&direction=-1&limit=40')}catch(e){return null}
@@ -294,9 +311,11 @@ function modelInfo(naam){
   if((m.oud||[]).length)regel('   old:    '+m.oud.length+' older version'+(m.oud.length===1?'':'s')+' in old/ ('+grootte(m.oud.reduce((a,o)=>a+o.gb,0))+')','l-sys');
   if(m.klaar){regel('   update: ⇪ new version downloaded and tested, ready to activate','l-ok');updateKaart(m.naam)}
   else if(m.update&&!m.bezig){regel('   update: ↑ '+m.update,'l-warn');
-    const k=regel('','l-ai');const c=document.createElement('span');c.className='updkaart';c.innerHTML='<span class="k">↑ UPDATE AVAILABLE</span><br><button class="ja3">⤓ UPDATE ('+grootte(m.gb)+')</button><button>LATER</button>';
+    const k=regel('','l-ai');const c=document.createElement('span');c.className='updkaart';c.innerHTML='<span class="k">↑ UPDATE AVAILABLE</span><br><button class="ja3">⤓ UPDATE ('+grootte(m.gb)+')</button><button>LATER</button><button title="Do not report this update again (until the file on Hugging Face changes again)">✕ IGNORE</button>';
     c.querySelector('.ja3').onclick=e=>{e.stopPropagation();c.querySelectorAll('button').forEach(b=>b.remove());updateModel(m.naam)};
-    c.querySelectorAll('button')[1].onclick=e=>{e.stopPropagation();c.querySelectorAll('button').forEach(b=>b.remove());c.append(' later')};k.appendChild(c)}
+    c.querySelectorAll('button')[1].onclick=e=>{e.stopPropagation();c.querySelectorAll('button').forEach(b=>b.remove());c.append(' later')};
+    c.querySelectorAll('button')[2].onclick=e=>{e.stopPropagation();S.modelNegeer=S.modelNegeer||{};S.modelNegeer[m.naam]=(m.hfUpd&&m.hfUpd.size)||true;bewaar();
+      zetModel(m.naam,x=>{x.update=null});c.querySelectorAll('button').forEach(b=>b.remove());c.append(' ignored (until the file on Hugging Face changes again)');toonLijst();bouwModelWissel()};k.appendChild(c)}
   else if(m.bezig)regel('   update: ⤓ downloading… '+m.bezig+'%','l-tl');
   else regel('   update: '+(m.bron==='manual'?'manual model, not checked':m.gecheckt?'✓ up to date (checked '+datumTekst(m.gecheckt)+')':'not checked yet, click ⟳ at Models'),m.gecheckt?'l-ok':'l-sys');
   if(S.model!==naam)wisselModel(naam);
@@ -372,6 +391,10 @@ function bouwModelWissel(){vulModelKeuze();
     b.classList.toggle('act',n===S.model);b.onclick=()=>{if(S.model!==n)wisselModel(n)};box.appendChild(b)});
   if(ms.length>toon.length||ms.length>1){const m=document.createElement('button');m.className='meer';m.textContent='▾';m.title='All models ('+ms.length+')';
     m.onclick=e=>{e.stopPropagation();$('modelmenu').classList.toggle('open');toonModelMenu()};box.appendChild(m)}
+  // Hugging Face, right where you switch models: + (or a clear button when there is no model yet)
+  const hf=document.createElement('button');hf.className='hfplus'+(ms.length?'':' leeg');hf.textContent=ms.length?'＋':'⤓ GET A MODEL';
+  hf.title='Get models from Hugging Face: the best for your GPU, and what is new (same as typing hf)';
+  hf.onclick=e=>{e.stopPropagation();$('modelmenu').classList.remove('open');promptRegel('hf');hfBeste()};box.appendChild(hf);
 }
 function toonModelMenu(){
   const mm=$('modelmenu');if(!mm.classList.contains('open'))return;mm.innerHTML='<div class="kop">MODELS IN '+S.mmap.toUpperCase()+'  ·  ★ = in bottom bar</div>';

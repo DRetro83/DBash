@@ -210,10 +210,15 @@
       if (!b) { m.update = null; m.bron = 'manual'; continue }
       m.bron = 'hf';
       try {
-        if (!bomen[b.repo]) bomen[b.repo] = await hfJSON(hfBase() + '/api/models/' + b.repo + '/tree/main?recursive=1');
+        if (!bomen[b.repo]) bomen[b.repo] = await hfJSON(hfBase() + '/api/models/' + b.repo + '/tree/main?recursive=1&expand=true');
         const f = bomen[b.repo].find(x => x.path === b.pad); gecheckt++;
         const groot = f && ((f.lfs && f.lfs.size) || f.size);
-        if (f && groot && m.bytes && groot !== m.bytes) { m.update = 'a different file on Hugging Face (' + gb(m.bytes) + ' → ' + gb(groot) + ')'; m.hfUpd = { repo: b.repo, pad: b.pad, size: groot }; gevonden++ }
+        const negeer = (S.modelNegeer || {})[m.naam];
+        if (f && groot && m.bytes && groot !== m.bytes && negeer !== groot) {
+          const v = groot - m.bytes, mb = Math.abs(v) < 1e9 ? Math.max(1, Math.round(Math.abs(v) / 1e6)) + ' MB' : (Math.round(Math.abs(v) / 1e8) / 10) + ' GB';
+          const wanneer = f.lastCommit && f.lastCommit.date ? ', changed ' + datumKort(new Date(f.lastCommit.date).getTime()) : '';
+          m.update = 'changed on Hugging Face (' + (v > 0 ? '+' : '−') + mb + wanneer + ')'; m.hfUpd = { repo: b.repo, pad: b.pad, size: groot }; gevonden++;
+        }
         else { m.update = null; m.hfUpd = null }
       } catch (e) { fouten++ }
     }

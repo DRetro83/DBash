@@ -739,10 +739,7 @@ async fn app_update(app: tauri::AppHandle, id: String, url: String, sums_url: St
     { use std::os::unix::fs::PermissionsExt; fs::set_permissions(&nieuw, fs::Permissions::from_mode(0o755)).map_err(|e| e.to_string())?; }
     // 3. start-menu entry → new file
     let desktop = home().join(".local/share/applications/dbash.desktop");
-    if let Ok(t) = fs::read_to_string(&desktop) {
-        let t2 = t.replace(&oud.display().to_string(), &nieuw.display().to_string());
-        if t2 != t { let _ = fs::write(&desktop, t2); }
-    }
+    if let Ok(t) = fs::read_to_string(&desktop) { let _ = fs::write(&desktop, menu_naar(&t, &nieuw)); }
     // 4. old file → backups (kept as a fallback, delete it whenever you like)
     if oud != nieuw {
         let bk = home().join("DBash/Backups");
@@ -750,6 +747,19 @@ async fn app_update(app: tauri::AppHandle, id: String, url: String, sums_url: St
         if let Some(n) = oud.file_name() { if fs::rename(&oud, bk.join(n)).is_err() { let _ = fs::copy(&oud, bk.join(n)).and_then(|_| fs::remove_file(&oud)); } }
     }
     Ok(nieuw.display().to_string())
+}
+
+/// DBash's start-menu entry, pointed at the new file: every Exec= and TryExec= line, also when the entry
+/// still pointed at an older install (an AppImage or another .sh). Other lines stay as they are.
+fn menu_naar(t: &str, nieuw: &Path) -> String {
+    let n = nieuw.display().to_string();
+    let mut uit: Vec<String> = t.lines().map(|l| {
+        if l.starts_with("Exec=") { format!("Exec=\"{n}\"") }
+        else if l.starts_with("TryExec=") { format!("TryExec={n}") }
+        else { l.to_string() }
+    }).collect();
+    if !uit.iter().any(|l| l.starts_with("Exec=")) { uit.push(format!("Exec=\"{n}\"")); }
+    uit.join("\n") + "\n"
 }
 
 /// Start the new version and close this one
@@ -787,6 +797,14 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn menu_entry_follows_the_update() {
+        let oud = "[Desktop Entry]\nName=DBash\nExec=/home/v/DBash/DBash.AppImage\nIcon=/home/v/.local/share/icons/dbash.png\nTerminal=false\n";
+        let t = super::menu_naar(oud, std::path::Path::new("/home/v/Desktop/dbash-0.4.4.sh"));
+        assert!(t.contains("Exec=\"/home/v/Desktop/dbash-0.4.4.sh\""));
+        assert!(!t.contains("AppImage"));
+        assert!(t.contains("Icon=/home/v/.local/share/icons/dbash.png") && t.contains("Name=DBash"));
+    }
     #[test]
     fn askpass_rewrite() {
         let out = super::forceer_sudo_a("sudo apt update && echo héllo; sudo -A ls | sudo tee x");

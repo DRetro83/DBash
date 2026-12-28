@@ -638,3 +638,18 @@ Overslaan mag. Opnieuw starten kan via `wizard` of ⚙ → AI → SETUP WIZARD.
   - `app.js` (meer dan 2000 regels) is opgesplitst in `core`, `files`, `web`, `ai`, `input`, `chats`, `models`, `run`, `book` en `start`. Het zijn dezelfde hoofdstukken in dezelfde volgorde, en `src/js/README.md` legt elk bestand en de Nederlandse namen uit.
   - Geen ongebruikte functies meer, de laatste Nederlandse titels staan in het Engels, en de backend is netjes volgens clippy.
   - Er zijn nu 20 tests, en ze zijn allemaal groen, ook op GitHub.
+
+## 12ab. Versie 0.4.4: startmenu, ＋ voor Hugging Face, wat is er nieuw
+- **Fout gevonden bij de update:** het startmenu-item van de gebruiker wees nog naar een oude AppImage (`~/DBash/DBash.AppImage`) uit een heel vroege installatie. De update paste het menu alleen aan als het naar het oude `.sh`-bestand wees, dus via het menu startte nog altijd de oude versie.
+  - Nu zet de update **elke** `Exec=`-regel van het DBash-menu-item op het nieuwe bestand, ook als die naar een AppImage of een ander pad wees.
+  - Wijst het menu-item naar een bestand dat er niet meer is, dan zet het `.sh`-bestand dat je start het meteen goed.
+  - Getest in de echte app: een menu-item met de oude AppImage, daarna `update` via een nagebootste GitHub. Het menu wijst nu naar het nieuwe `.sh`-bestand.
+- **＋ naast de modelknoppen** onderaan opent de lijst van Hugging Face (zelfde als `hf`). Zonder model staat er **⤓ GET A MODEL**.
+- **Wat is er nieuw:**
+  - `hf new`, en een stukje onder `hf`, tonen de populairste GGUF-modellen van de laatste 3 maanden.
+  - DBash vraagt dat per bekende uploader op, omdat Hugging Face op downloads aller tijden sorteert en nieuwe modellen anders wegvallen.
+  - Modellen die je al hebt, krijgen "you have it".
+- **Model-updates zeggen wat er veranderd is**, bijvoorbeeld "+14 MB, changed 2 Dec 2026", in plaats van "1.2 GB → 1.2 GB".
+  - **✕ IGNORE** zet een update stil tot het bestand op Hugging Face opnieuw verandert.
+  - De vijf meldingen van de gebruiker waren waarschijnlijk echt: het zijn opnieuw gebouwde Mozilla-llamafiles, met een paar MB verschil.
+- **Les 11** zegt nu wat ze nodig heeft (`iproute2`), net als les 13.

@@ -388,6 +388,7 @@ window.DBASH_LESSONS = {
     title: 'Network',
     topics: 'hostname, ip -br a, ip route, ping, /etc/resolv.conf, ss -tulpn, nmcli, curl -I',
     intro: 'Is my PC online? Which address does it have? Which programs listen on the network? This lesson only reads: nothing changes.',
+    requires: [['ip', 'iproute2'], ['ss', 'iproute2']],
     setup: '',
     steps: [
       { title: 'The name of your PC', explain: 'Every computer on a network has a name, the **hostname**. It is also in your prompt, after the @.',

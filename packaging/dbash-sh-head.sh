@@ -70,6 +70,14 @@ EOF
     melding "DBash is now in your start menu. It starts this file: $ZELF (keep it where it is)."
 fi
 
+# ---- a start-menu entry that points at a file that is gone (an old AppImage, a moved .sh) now starts this one ----
+if [ "${1:-}" != "--menu" ] && [ -f "$DESKTOP" ] && grep -q '^Name=DBash' "$DESKTOP"; then
+    DOEL=$(sed -n 's/^Exec="\{0,1\}\([^"]*\)"\{0,1\}.*$/\1/p' "$DESKTOP" | head -n 1)
+    if [ -n "$DOEL" ] && [ "$DOEL" != "$ZELF" ] && [ ! -e "$DOEL" ]; then
+        sed -i "s|^Exec=.*|Exec=\"$ZELF\"|; /^TryExec=/d" "$DESKTOP"
+    fi
+fi
+
 # ---- start ----
 [ "${1:-}" = "--menu" ] && shift
 export DBASH_SH="$ZELF"          # lets DBash update this file

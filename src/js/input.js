@@ -143,6 +143,7 @@ inp.addEventListener('keydown',async e=>{
   else if(/^run\s+\d+$/.test(v))runNr(+v.split(/\s+/)[1]);
   else if(v==='memory')geheugenInfo();
   else if(v==='hf'||v==='models best'||v==='hf best')hfBeste();
+  else if(v==='hf new'||v==='models new')hfNieuw(false);
   else if(/^hf\s+\S/.test(v))hfZoek(v.replace(/^hf\s+/,''));
   else if(v==='learn'||v==='lessons')toonLessen();
   else if(v==='learn stop'&&window.stopLes)stopLes();

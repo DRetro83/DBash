@@ -2,6 +2,13 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.4
+
+- **＋ next to your model buttons** opens the models from Hugging Face (the same as typing `hf`). Without any model you see **⤓ GET A MODEL** there instead.
+- **What is new:** `hf new`, and a section under `hf`, show the popular GGUF models of the last 3 months from well-known uploaders.
+- **Model updates say what changed**, such as "+14 MB, changed 2 Dec 2026", and **✕ IGNORE** stops a model update from being reported until the file changes again.
+- **The update takes over the start-menu entry**, also when it still pointed at an old AppImage. A start-menu entry that points at a file that is gone now starts the .sh you run.
+
 ## 0.4.3
 
 - **Model updates are real now.** DBash remembers which Hugging Face repository a model came from and compares your file with the one there. It only reports an update when the file is really different, and it names the model. UPDATE downloads the new file and moves the old one to old/. Before, it compared the wrong dates and showed "1 update found" for no reason.

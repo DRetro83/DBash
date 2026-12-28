@@ -4,6 +4,7 @@ let huidigId=null;
 const GKEY='debhelp-gesprekken';
 function laadLijst(){try{return JSON.parse(opslag.get(GKEY)||'[]')}catch(e){return[]}}
 function schrijfLijst(l){opslag.set(GKEY,JSON.stringify(l))}
+function datumKort(t){return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
 function datumTekst(t){const d=new Date(t);return d.toLocaleDateString(undefined,{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}
 function bewaarGesprek(){
   if(!S.historie||!gesprek.length)return;

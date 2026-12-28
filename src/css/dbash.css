@@ -403,3 +403,6 @@ input[type=checkbox]:focus-visible{outline:1px dashed var(--accent);outline-offs
 #splash .spbalk{width:100%;max-width:560px;height:8px;background:#3a332b;margin-top:4%}#splash .spbalk i{display:block;height:100%;width:0;background:#e0b030;box-shadow:0 0 8px rgba(224,176,48,.5);transition:width .3s}
 #splash .spvoet{width:100%;max-width:560px;display:flex;justify-content:space-between;color:#8c7f68;font-size:11px;margin-top:1.6%;letter-spacing:1px}
 #splash .spknip{animation:spk 1s steps(1) infinite}@keyframes spk{50%{opacity:0}}
+
+/* footer: + Hugging Face next to the model buttons */
+.modelwissel .hfplus{color:var(--accent)}.modelwissel .hfplus.leeg{padding:0 8px;letter-spacing:1px}
