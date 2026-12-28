@@ -280,8 +280,57 @@ fn stop(state: &State<AppState>) {
     }
 }
 
+/// How many layers of a .gguf fit on a GPU with `vram_gb` GB (2 GB kept free for the AI memory).
+/// None = everything fits, or the file can not be read (then -ngl 999 as before).
+fn gpu_lagen(p: &Path, vram_gb: f64) -> Option<u32> {
+    let groot = model_bytes(p) as f64 / 1e9;
+    let ruimte = vram_gb - 2.0;
+    if groot <= ruimte || ruimte <= 0.0 { return None; }
+    let blokken = gguf_block_count(p)?;
+    Some(((blokken as f64) * ruimte / groot).floor().max(0.0) as u32)
+}
+
+/// Size of a model; a split .gguf (name-00001-of-00003.gguf) counts all its parts.
+fn model_bytes(p: &Path) -> u64 {
+    let naam = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    if let (Some(i), Some(dir)) = (naam.find("-00001-of-"), p.parent()) {
+        let begin = &naam[..i];
+        if let Ok(rd) = fs::read_dir(dir) {
+            return rd.flatten().filter(|e| { let n = e.file_name().to_string_lossy().to_string(); n.starts_with(begin) && n.contains("-of-") && n.ends_with(".gguf") })
+                .filter_map(|e| e.metadata().ok()).map(|m| m.len()).sum();
+        }
+    }
+    fs::metadata(p).map(|m| m.len()).unwrap_or(0)
+}
+
+/// Read "<arch>.block_count" (the number of layers) from the header of a .gguf file.
+fn gguf_block_count(p: &Path) -> Option<u64> {
+    use std::io::{BufReader, Read};
+    if p.extension().map(|e| e != "gguf").unwrap_or(true) { return None; }
+    let mut f = BufReader::new(fs::File::open(p).ok()?);
+    fn lees<const N: usize>(f: &mut impl Read) -> Option<[u8; N]> { let mut b = [0u8; N]; f.read_exact(&mut b).ok()?; Some(b) }
+    fn u32_(f: &mut impl Read) -> Option<u32> { Some(u32::from_le_bytes(lees::<4>(f)?)) }
+    fn u64_(f: &mut impl Read) -> Option<u64> { Some(u64::from_le_bytes(lees::<8>(f)?)) }
+    fn tekst(f: &mut impl Read) -> Option<String> { let n = u64_(f)?; if n > 1 << 20 { return None; } let mut b = vec![0u8; n as usize]; f.read_exact(&mut b).ok()?; Some(String::from_utf8_lossy(&b).into()) }
+    fn sla_over(f: &mut impl Read, t: u32) -> Option<()> {
+        let n = match t { 0 | 1 | 7 => 1, 2 | 3 => 2, 4..=6 => 4, 10..=12 => 8, 8 => { tekst(f)?; return Some(()) },
+            9 => { let et = u32_(f)?; let k = u64_(f)?; for _ in 0..k { sla_over(f, et)?; } return Some(()) }, _ => return None };
+        std::io::copy(&mut f.take(n), &mut std::io::sink()).ok()?; Some(())
+    }
+    if &lees::<4>(&mut f)? != b"GGUF" { return None; }
+    let _versie = u32_(&mut f)?; let _tensors = u64_(&mut f)?; let kv = u64_(&mut f)?;
+    for _ in 0..kv.min(100_000) {
+        let sleutel = tekst(&mut f)?; let t = u32_(&mut f)?;
+        if sleutel.ends_with(".block_count") {
+            return match t { 4 | 5 => u32_(&mut f).map(|x| x as u64), 10 | 11 => u64_(&mut f), _ => None };
+        }
+        sla_over(&mut f, t)?;
+    }
+    None
+}
+
 #[tauri::command]
-fn start_model(state: State<AppState>, path: String, gpu: bool, port: u16, ctx: Option<u32>) -> Result<String, String> {
+fn start_model(state: State<AppState>, path: String, gpu: bool, port: u16, ctx: Option<u32>, vram_gb: Option<f64>) -> Result<String, String> {
     stop(&state);
     let p = expand(&path);
     if !p.exists() {
@@ -304,7 +353,9 @@ fn start_model(state: State<AppState>, path: String, gpu: bool, port: u16, ctx: 
     args.extend(["--server", "--host", "127.0.0.1", "--port"].iter().map(|s| s.to_string()));
     args.push(port.to_string());
     if gpu {
-        args.extend(["--gpu", "vulkan", "-ngl", "999"].iter().map(|s| s.to_string()));
+        // a model bigger than the GPU: only as many layers on the GPU as fit, the rest runs on the CPU
+        let ngl = vram_gb.and_then(|v| gpu_lagen(&p, v)).map(|n| n.to_string()).unwrap_or_else(|| "999".into());
+        args.extend(["--gpu".to_string(), "vulkan".into(), "-ngl".into(), ngl]);
     } else {
         args.extend(["-ngl", "0"].iter().map(|s| s.to_string()));
     }
@@ -797,6 +848,21 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn big_gguf_gets_only_the_layers_that_fit() {
+        let dir = std::env::temp_dir().join("dbash-gguf-test"); let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("big.gguf");
+        let mut b: Vec<u8> = b"GGUF".to_vec(); b.extend(3u32.to_le_bytes()); b.extend(0u64.to_le_bytes()); b.extend(2u64.to_le_bytes());
+        let k1 = "general.name"; b.extend((k1.len() as u64).to_le_bytes()); b.extend(k1.as_bytes()); b.extend(8u32.to_le_bytes()); b.extend(4u64.to_le_bytes()); b.extend(b"test");
+        let k2 = "qwen.block_count"; b.extend((k2.len() as u64).to_le_bytes()); b.extend(k2.as_bytes()); b.extend(4u32.to_le_bytes()); b.extend(40u32.to_le_bytes());
+        std::fs::write(&p, &b).unwrap();
+        let f = std::fs::OpenOptions::new().write(true).open(&p).unwrap(); f.set_len(28_000_000_000).unwrap();
+        assert_eq!(super::gguf_block_count(&p), Some(40));
+        assert_eq!(super::gpu_lagen(&p, 16.0), Some(20));     // 14 GB room of 28 GB: half the layers
+        assert_eq!(super::gpu_lagen(&p, 48.0), None);         // fits: everything on the GPU
+        let _ = std::fs::remove_file(&p);
+    }
+
     #[test]
     fn menu_entry_follows_the_update() {
         let oud = "[Desktop Entry]\nName=Glyph Bash\nExec=/home/v/DBash/DBash.AppImage\nIcon=/home/v/.local/share/icons/dbash.png\nTerminal=false\n";

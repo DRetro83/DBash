@@ -5,7 +5,9 @@
     { "name": "gpt-oss 20B", "search": "gpt-oss-20b", "files": ["mxfp4", "Q4_K_M"], "max_gb": 14.5, "why": "reasoning and tools, fast (MoE)" },
     { "name": "Gemma 4 12B", "search": "gemma-4-12b-it", "files": ["qat.*q4_0", "Q5_K_M", "Q4_K_M"], "max_gb": 11, "why": "everyday chat and writing, good in Dutch, fast; room for a long chat" },
     { "name": "Qwen3 14B", "search": "qwen3-14b", "files": ["Q5_K_M", "Q4_K_M"], "max_gb": 11.5, "why": "dense model, leaves room for a long chat" },
-    { "name": "Devstral Small", "search": "devstral-small", "files": ["Q4_K_M", "IQ4_XS"], "max_gb": 14.5, "why": "best for programming" },
+    { "name": "Qwen3.8 27B", "search": "qwen3.8-27b", "files": ["UD-Q3_K_XL", "Q3_K_M", "IQ3_M"], "max_gb": 14, "why": "smartest that fits on the GPU, good for code; set AI memory to 8,000" },
+    { "name": "Devstral Small 2", "search": "devstral-small-2", "files": ["Q4_K_M", "IQ4_XS"], "max_gb": 14.5, "why": "best for programming (HTML, scripts), fits on the GPU" },
+    { "name": "Qwen4 35B-A3B", "search": "qwen4-35b-a3b", "files": ["UD-Q4_K_XL", "Q4_K_M", "IQ4_XS"], "max_gb": 24, "why": "strongest for code; bigger than the GPU, part runs on the CPU (slower)" },
     { "name": "Qwen3.5 4B", "search": "qwen3.5-4b", "files": ["Q5_K_M", "Q4_K_M"], "max_gb": 4, "why": "small and very fast, for quick questions" }
   ]
 }

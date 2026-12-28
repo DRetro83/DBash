@@ -112,7 +112,9 @@ const AANBEVOLEN=[
   ['gpt-oss 20B','gpt-oss-20b',['mxfp4','Q4_K_M'],14.5,'reasoning and tools, fast (MoE)'],
   ['Gemma 4 12B','gemma-4-12b-it',['qat.*q4_0','Q5_K_M','Q4_K_M'],11,'everyday chat and writing, good in Dutch, fast; room for a long chat'],
   ['Qwen3 14B','qwen3-14b',['Q5_K_M','Q4_K_M'],11.5,'dense model, leaves room for a long chat'],
-  ['Devstral Small','devstral-small',['Q4_K_M','IQ4_XS'],14.5,'best for programming'],
+  ['Qwen3.8 27B','qwen3.8-27b',['UD-Q3_K_XL','Q3_K_M','IQ3_M'],14,'smartest that fits on the GPU, good for code; set AI memory to 8,000'],
+  ['Devstral Small 2','devstral-small-2',['Q4_K_M','IQ4_XS'],14.5,'best for programming (HTML, scripts), fits on the GPU'],
+  ['Qwen4 35B-A3B','qwen4-35b-a3b',['UD-Q4_K_XL','Q4_K_M','IQ4_XS'],24,'strongest for code; bigger than the GPU, part runs on the CPU (slower)'],
   ['Qwen3.5 4B','qwen3.5-4b',['Q5_K_M','Q4_K_M'],4,'small and very fast, for quick questions']];
 window.hfJSON=window.hfJSON||(async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
 // The list of recommended models can also come from the Glyph Bash repository (data/models.json), so it can change

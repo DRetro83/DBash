@@ -274,7 +274,7 @@
     aiKlaar = false; $('led').classList.remove('on'); $('led').classList.add('laadt');
     $('title').textContent = 'GLYPH BASH v'+DBASH_VERSIE+' // LOADING ' + kortNaam(naam) + '…'; $('modelwissel').classList.add('laden');
     const lijn = regel('', 'l-tl'); const t0 = Date.now();
-    try { const cmd = await T('start_model', { path: m.pad, gpu: !!S.gpu, port: poort(), ctx: +S.ctx || 16384 }); regel('   $ ' + cmd, 'l-sys') }
+    try { const cmd = await T('start_model', { path: m.pad, gpu: !!S.gpu, port: poort(), ctx: +S.ctx || 16384, vramGb: vram() || null }); regel('   $ ' + cmd, 'l-sys') }
     catch (e) { lijn.textContent = '✗ ' + e; lijn.className = 'l-err'; $('led').classList.remove('laadt'); $('modelwissel').classList.remove('laden'); return false }
     let gen = laadBezig = {};
     for (let i = 0; i < 600; i++) {
