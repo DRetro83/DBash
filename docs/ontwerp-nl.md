@@ -653,3 +653,7 @@ Overslaan mag. Opnieuw starten kan via `wizard` of ⚙ → AI → SETUP WIZARD.
   - **✕ IGNORE** zet een update stil tot het bestand op Hugging Face opnieuw verandert.
   - De vijf meldingen van de gebruiker waren waarschijnlijk echt: het zijn opnieuw gebouwde Mozilla-llamafiles, met een paar MB verschil.
 - **Les 11** zegt nu wat ze nodig heeft (`iproute2`), net als les 13.
+
+## 12ac. Versie 0.4.5: alle modellen in één keer bijwerken
+- **⤓ N** in de kop van Models (alleen als er updates zijn) en het commando `models update`: één vraag, daarna werkt `updateAllModels` (real.js) de modellen één voor één bij met `updateModel(naam, false)`. Elk oud bestand gaat nog naar `old/`; aan het eind "N van M bijgewerkt".
+- **🔍 weg uit de kop van Models**: het stond over de getallen (`(7 · 44.3 GB · 5↑)`). Hugging Face blijft bereikbaar via de ＋ naast de modelknoppen en `hf`. Het aantal updates staat nu op de ⤓-knop in plaats van in de getallen.

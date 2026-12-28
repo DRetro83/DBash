@@ -2,7 +2,7 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
-## Unreleased
+## 0.4.5
 
 - **Update all models at once:** **⤓ N** at 💬 → Models, or type `models update`. One question, then they download one after the other; each old file still goes to old/.
 - **The Models header has room again:** the 🔍 that covered the numbers is gone. Finding models on Hugging Face is still the ＋ next to your model buttons, or `hf`.
