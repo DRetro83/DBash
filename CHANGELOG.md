@@ -2,11 +2,14 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.9
+
+- **More recommended models** under `hf`: Qwen3.8 27B (smartest that fits on the GPU), Devstral Small 2 (programming, HTML) and Qwen4 35B-A3B (strongest for code).
+- **Models bigger than your GPU work now:** Glyph Bash reads how many layers a .gguf has and puts only as many on the GPU as fit (2 GB kept free); the rest runs on the CPU. Slower, but it loads instead of failing.
+
 ## 0.4.8
 
 - **DBash is now Glyph Bash.** New name on the loading screen (a two-line pixel logo, GLYPH over BASH), in the title bar, the window, the start menu and every message.
-- **More recommended models** under `hf`: Qwen3.8 27B (smartest that fits on the GPU), Devstral Small 2 (programming, HTML) and Qwen4 35B-A3B (strongest for code).
-- **Models bigger than your GPU work now:** Glyph Bash reads how many layers a .gguf has and puts only as many on the GPU as fit (2 GB kept free); the rest runs on the CPU. Slower, but it loads instead of failing.
 - **Nothing moves:** your folders (`~/DBash/Models`, `~/DBash/Backups`…), settings, chats and the update file `dbash-x.y.z.sh` keep their names, so updates and your models keep working.
 
 ## 0.4.7

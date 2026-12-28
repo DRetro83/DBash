@@ -667,5 +667,7 @@ Overslaan mag. Opnieuw starten kan via `wizard` of ⚙ → AI → SETUP WIZARD.
   - de interne markering van de terminal (`DBASH:`), de app-identifier en de GitHub-repo `DRetro83/DBash` (die past de gebruiker later zelf aan; GitHub stuurt dan door).
 - **Overgang:** het thema "DBash" heet nu "Glyph Bash" en wordt vanzelf omgezet. Oude back-ups (`app: "DBash"`) kun je nog terugzetten. Een startmenu-item met `Name=DBash` wordt nog herkend en hersteld.
 - README: een nieuwe banner en een nieuwe afbeelding van het laadscherm.
+
+## 12ad. Versie 0.4.9: meer modellen, en modellen groter dan de GPU
 - **Meer aanbevolen modellen** onder `hf`: Qwen3.8 27B (het slimste model dat op de GPU past), Devstral Small 2 (programmeren, HTML) en Qwen4 35B-A3B (het sterkste voor code). Bedoeld om verder te kunnen bouwen en met een kind te leren als de Claude-tokens op zijn.
 - **Modellen die groter zijn dan de GPU laden nu.** Glyph Bash leest in de kop van het .gguf-bestand hoeveel lagen het model heeft (`<arch>.block_count`). Daarna zet het alleen zoveel lagen op de GPU als er passen (`-ngl`), met 2 GB vrij voor het AI-geheugen. De rest draait op de CPU: dat is trager, maar het model laadt in plaats van te falen. Voorbeeld: een bestand van 28 GB met 40 lagen op een kaart van 16 GB geeft `-ngl 20`. Past alles, of is het een .llamafile, dan blijft het `-ngl 999`.
