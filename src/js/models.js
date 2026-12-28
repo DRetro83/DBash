@@ -1,5 +1,5 @@
-/* DBash · models.js: downloads, the models folder, Hugging Face, model updates. Part of the shared app logic (see js/README.md). */
-/* ---------- downloads (DBash download folder) ---------- */
+/* Glyph Bash · models.js: downloads, the models folder, Hugging Face, model updates. Part of the shared app logic (see js/README.md). */
+/* ---------- downloads (Glyph Bash download folder) ---------- */
 const DKEY='dbash-downloads';
 function laadDownloads(){try{return JSON.parse(opslag.get(DKEY)||'[]')}catch(e){return[]}}
 function schrijfDownloads(l){opslag.set(DKEY,JSON.stringify(l))}
@@ -70,7 +70,7 @@ function vram(){const m=/(\d+)\s*GB/i.exec(S.sys_gpu||'');return m?+m[1]:0}
 function past(gb){const v=vram();return v?gb<=v-2:false}
 /* model switching with a visible loading time */
 let modelLaden=null,laadGen=0;const inCache=new Set();
-function titelTekst(){return 'DBASH v'+DBASH_VERSIE+' // '+(aiKlaar?S.model+(S.gpu?' // GPU':' // CPU'):'NO AI · '+kortNaam(S.model))}
+function titelTekst(){return 'GLYPH BASH v'+DBASH_VERSIE+' // '+(aiKlaar?S.model+(S.gpu?' // GPU':' // CPU'):'NO AI · '+kortNaam(S.model))}
 function balk(p){const n=Math.round(p/10);return '['+'█'.repeat(n)+'░'.repeat(10-n)+'] '+String(Math.round(p)).padStart(3)+'%'}
 function wisselModel(naam){
   if(S.model===naam&&!modelLaden){regel('◆ '+naam+' is already the active model.','c-acc');return}
@@ -84,7 +84,7 @@ function wisselModel(naam){
   const lijn=regel('','l-tl');
   const zet=p=>{lijn.textContent='⏳ Loading '+naam+'  '+balk(p)+(snel?'  (cached in RAM, fast)':'  ~'+echteSec+' s')};
   zet(0);
-  $('title').textContent='DBASH v'+DBASH_VERSIE+' // LOADING '+kortNaam(naam)+'…';$('led').classList.add('laadt');
+  $('title').textContent='GLYPH BASH v'+DBASH_VERSIE+' // LOADING '+kortNaam(naam)+'…';$('led').classList.add('laadt');
   $('modelwissel').classList.add('laden');
   let klaarFn;modelLaden=new Promise(r=>klaarFn=r);
   const start=performance.now();
@@ -115,8 +115,8 @@ const AANBEVOLEN=[
   ['Devstral Small','devstral-small',['Q4_K_M','IQ4_XS'],14.5,'best for programming'],
   ['Qwen3.5 4B','qwen3.5-4b',['Q5_K_M','Q4_K_M'],4,'small and very fast, for quick questions']];
 window.hfJSON=window.hfJSON||(async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
-// The list of recommended models can also come from the DBash repository (data/models.json), so it can change
-// without a new DBash version. Anything that does not look right is ignored, and then the list above is used.
+// The list of recommended models can also come from the Glyph Bash repository (data/models.json), so it can change
+// without a new Glyph Bash version. Anything that does not look right is ignored, and then the list above is used.
 let AANBEVOLEN_GH=null;
 async function aanbevolen(){
   if(AANBEVOLEN_GH)return AANBEVOLEN_GH;
@@ -162,7 +162,7 @@ async function hfBestandenLijst(repo){
   regel('   GPU ✓ = fits on your GPU ('+(vram()||'?')+' GB) with room for the AI memory · bigger Q numbers = better quality but bigger','l-sys');
 }
 async function hfDownload(repo,f){
-  if(!window.downloadModel){regel('[preview] Downloading works in the DBash app.','l-sys');return}
+  if(!window.downloadModel){regel('[preview] Downloading works in the Glyph Bash app.','l-sys');return}
   const naam=f.pad.split('/').pop();const[l]=pasLabel(f.size);
   const a=await vraagJN('Download '+naam+' ('+gb(f.size)+', '+l+') from '+repo+' into '+S.mmap+'? [y/N] ',{keys:[...JA,...NEE],def:'n'});
   if(!a||!JA.includes(a)){regel('   not downloaded','l-sys');return}
@@ -172,7 +172,7 @@ async function hfDownload(repo,f){
   if(window.engineInfo){const e=await engineInfo();if(!e.heeft){const b=await vraagJN('⚙ .gguf models need the llamafile engine, and it is not in '+S.mmap+' yet. Download the newest from GitHub? [Y/n] ',{keys:[...JA,...NEE],def:'y'});if(b&&JA.includes(b))await hfEngine()}}
   if(window.scanModellen)await scanModellen(false);
   const m=naam.replace(/\.gguf$/i,'').replace(/-\d{5}-of-\d{5}$/,'');
-  // remember where it came from, so DBash can check it for updates later (only the first part of a split model)
+  // remember where it came from, so Glyph Bash can check it for updates later (only the first part of a split model)
   S.modelBron=S.modelBron||{};S.modelBron[naam.replace(/\.gguf$/i,'')]={repo,pad:f.delen[0]};bewaar();
   const u=await vraagJN('Use '+m+' now? [Y/n] ',{keys:[...JA,...NEE],def:'y'});if(u&&JA.includes(u)&&laadModellen().some(x=>x.naam===m))wisselModel(m);
 }
@@ -312,7 +312,7 @@ function modelInfo(naam){
   regel('◆ '+bestand(m),'c-acc');
   regel('   path:   '+S.mmap+'/'+bestand(m));
   regel('   size:   '+grootte(m.gb)+'  ·  '+(past(m.gb)?'fits fully on your GPU ('+vram()+' GB)':'does not fit fully on your GPU, part runs on the CPU (slower)'),past(m.gb)?'l-ok':'l-warn');
-  regel('   type:   '+(m.type==='gguf'?'.gguf (started with the llamafile engine)':'.llamafile')+(m.bron==='manual'?'  ·  added by you (no automatic update check)':'  ·  from Hugging Face (DBash checks it for updates)'));
+  regel('   type:   '+(m.type==='gguf'?'.gguf (started with the llamafile engine)':'.llamafile')+(m.bron==='manual'?'  ·  added by you (no automatic update check)':'  ·  from Hugging Face (Glyph Bash checks it for updates)'));
   regel('   start:  '+startCmd(m.naam),'l-sys');
   if((m.oud||[]).length)regel('   old:    '+m.oud.length+' older version'+(m.oud.length===1?'':'s')+' in old/ ('+grootte(m.oud.reduce((a,o)=>a+o.gb,0))+')','l-sys');
   if(m.klaar){regel('   update: ⇪ new version downloaded and tested, ready to activate','l-ok');updateKaart(m.naam)}

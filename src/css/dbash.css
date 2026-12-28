@@ -1,4 +1,4 @@
-/* DBash look: retro terminal themes, panels, cards. */
+/* Glyph Bash look: retro terminal themes, panels, cards. */
 :root{
   --bg:#050a05; --fg:#33ff66; --dim:#1a8c38; --accent:#aaffbb; --glow:rgba(51,255,102,.55);
   --font:'IBM Plex Mono',monospace; --size:17px;
@@ -394,7 +394,7 @@ input[type=checkbox]:focus-visible{outline:1px dashed var(--accent);outline-offs
 #splash{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 9%;background:radial-gradient(ellipse at center,#2b2621 0%,#24201c 60%,#1a1714 100%);color:#d8c8a8;font-family:'IBM Plex Mono',monospace;transition:opacity .3s;cursor:pointer}
 #splash::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
 #splash.weg{opacity:0}
-#splash .splogo{width:min(62%,560px);filter:drop-shadow(0 0 14px rgba(224,176,48,.18))}
+#splash .splogo{width:min(54%,480px);filter:drop-shadow(0 0 14px rgba(224,176,48,.18))}
 #splash .spver{margin:3% 0 4%;color:#8c7f68;letter-spacing:3px;font-size:12px;text-transform:uppercase}
 #splash .splijst{width:100%;max-width:560px;font-size:14px;min-height:9em}
 #splash .sprij{display:flex;gap:1.2em;opacity:0;transform:translateY(3px);transition:.25s}#splash .sprij.zie{opacity:1;transform:none}

@@ -2,6 +2,11 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.8
+
+- **DBash is now Glyph Bash.** New name on the loading screen (a two-line pixel logo, GLYPH over BASH), in the title bar, the window, the start menu and every message.
+- **Nothing moves:** your folders (`~/DBash/Models`, `~/DBash/Backups`…), settings, chats and the update file `dbash-x.y.z.sh` keep their names, so updates and your models keep working.
+
 ## 0.4.7
 
 - **Gemma 4 12B is recommended** under `hf` (and in dbash-get-models.sh, also in its Enter set): everyday chat and writing, good in Dutch, fast.

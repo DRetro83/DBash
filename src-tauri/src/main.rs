@@ -1,4 +1,4 @@
-// DBash: a smart Debian terminal with a local AI.
+// Glyph Bash: a smart Debian terminal with a local AI.
 // This is the backend of the Tauri app: system info, commands (plain and in a real PTY),
 // the llamafile model server, web fetches, downloads and self-update. The screen is in ../src.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -179,7 +179,7 @@ fn sudo_needs_password() -> bool {
 #[tauri::command]
 async fn run_command(cmd: String, detach_after: Option<u64>, password: Option<String>) -> Result<CmdResult, String> {
     use tokio::io::AsyncReadExt;
-    // sudo password typed in DBash: handed to sudo through a private, temporary askpass helper
+    // sudo password typed in Glyph Bash: handed to sudo through a private, temporary askpass helper
     // (in $XDG_RUNTIME_DIR = RAM, only readable by you, deleted right after the command)
     let (eigen_askpass, opruim): (Option<String>, Vec<PathBuf>) = match &password {
         Some(pw) if !pw.is_empty() => { let (helper, files) = maak_askpass(pw)?; (Some(helper.to_string_lossy().to_string()), files) }
@@ -675,7 +675,7 @@ async fn download_naar(app: &tauri::AppHandle, id: &str, url: &str, map: &Path, 
     let doel = map.join(name);
     let part = map.join(format!("{name}.part"));
     let start = fs::metadata(&part).map(|m| m.len()).unwrap_or(0);
-    let client = reqwest::Client::builder().user_agent("DBash").connect_timeout(Duration::from_secs(20)).build().map_err(|e| e.to_string())?;
+    let client = reqwest::Client::builder().user_agent("Glyph Bash").connect_timeout(Duration::from_secs(20)).build().map_err(|e| e.to_string())?;
     let mut req = client.get(url);
     if start > 0 { req = req.header("Range", format!("bytes={start}-")); }
     let mut resp = req.send().await.map_err(|e| e.to_string())?;
@@ -726,9 +726,9 @@ async fn app_update(app: tauri::AppHandle, id: String, url: String, sums_url: St
         }
     }
     let map = oud.parent().ok_or("bad path")?.to_path_buf();
-    if !map.starts_with(home()) { return Err("DBash must be inside your home folder to update itself".into()); }
+    if !map.starts_with(home()) { return Err("Glyph Bash must be inside your home folder to update itself".into()); }
     // 1. the expected checksum
-    let sums = reqwest::Client::builder().user_agent("DBash").timeout(Duration::from_secs(30)).build().map_err(|e| e.to_string())?
+    let sums = reqwest::Client::builder().user_agent("Glyph Bash").timeout(Duration::from_secs(30)).build().map_err(|e| e.to_string())?
         .get(&sums_url).send().await.map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
     let verwacht = sums.lines().find_map(|l| { let mut w = l.split_whitespace(); let h = w.next()?; let n = w.next()?.trim_start_matches('*'); (n == name).then(|| h.to_lowercase()) })
         .ok_or("the release has no checksum for this file")?;
@@ -749,7 +749,7 @@ async fn app_update(app: tauri::AppHandle, id: String, url: String, sums_url: St
     Ok(nieuw.display().to_string())
 }
 
-/// DBash's start-menu entry, pointed at the new file: every Exec= and TryExec= line, also when the entry
+/// Glyph Bash's start-menu entry, pointed at the new file: every Exec= and TryExec= line, also when the entry
 /// still pointed at an older install (an AppImage or another .sh). Other lines stay as they are.
 fn menu_naar(t: &str, nieuw: &Path) -> String {
     let n = nieuw.display().to_string();
@@ -767,7 +767,7 @@ fn menu_naar(t: &str, nieuw: &Path) -> String {
 fn restart_into(app: tauri::AppHandle, path: String) -> Result<(), String> {
     let p = PathBuf::from(&path);
     let naam = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    if !p.is_file() || !p.starts_with(home()) || !naam.starts_with("dbash-") || !naam.ends_with(".sh") { return Err("not a DBash file".into()); }
+    if !p.is_file() || !p.starts_with(home()) || !naam.starts_with("dbash-") || !naam.ends_with(".sh") { return Err("not a Glyph Bash file".into()); }
     let mut c = Command::new("setsid");
     clean_env_std(&mut c);
     c.env_remove("DBASH_SH").arg("sh").arg("-c").arg("sleep 1; exec \"$0\"").arg(&p)
@@ -784,7 +784,7 @@ fn main() {
             system_info, run_command, list_models, start_model, model_status, stop_model, ai_chat, ai_stop, fetch_url, open_url, save_text, is_command, detect_browsers, sudo_needs_password, pty_start, pty_run, pty_write, pty_resize, is_gui, download_file, download_stop, app_update, restart_into
         ])
         .build(tauri::generate_context!())
-        .expect("error while building DBash");
+        .expect("error while building Glyph Bash");
     app.run(|handle, event| {
         if let tauri::RunEvent::Exit = event {
             let st = handle.state::<AppState>();
@@ -799,11 +799,11 @@ fn main() {
 mod tests {
     #[test]
     fn menu_entry_follows_the_update() {
-        let oud = "[Desktop Entry]\nName=DBash\nExec=/home/v/DBash/DBash.AppImage\nIcon=/home/v/.local/share/icons/dbash.png\nTerminal=false\n";
+        let oud = "[Desktop Entry]\nName=Glyph Bash\nExec=/home/v/DBash/DBash.AppImage\nIcon=/home/v/.local/share/icons/dbash.png\nTerminal=false\n";
         let t = super::menu_naar(oud, std::path::Path::new("/home/v/Desktop/dbash-0.4.4.sh"));
         assert!(t.contains("Exec=\"/home/v/Desktop/dbash-0.4.4.sh\""));
         assert!(!t.contains("AppImage"));
-        assert!(t.contains("Icon=/home/v/.local/share/icons/dbash.png") && t.contains("Name=DBash"));
+        assert!(t.contains("Icon=/home/v/.local/share/icons/dbash.png") && t.contains("Name=Glyph Bash"));
     }
     #[test]
     fn askpass_rewrite() {

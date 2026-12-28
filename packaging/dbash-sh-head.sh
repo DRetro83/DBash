@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# DBash @VERSION@ - standalone. Just run it: no installation, no root, no FUSE needed.
+# Glyph Bash @VERSION@ - standalone. Just run it: no installation, no root, no FUSE needed.
 #
-#   ./dbash-@VERSION@.sh               start DBash
-#   ./dbash-@VERSION@.sh --menu        also add DBash to your start menu (optional)
+#   ./dbash-@VERSION@.sh               start Glyph Bash
+#   ./dbash-@VERSION@.sh --menu        also add Glyph Bash to your start menu (optional)
 #   ./dbash-@VERSION@.sh --remove      remove the menu entry and the unpacked copy
 #
 # The first start unpacks the app once into ~/.cache/dbash/@VERSION@ (takes a few seconds).
-# DBash can update itself: it downloads the next dbash-x.y.z.sh from GitHub, checks its sha256
+# Glyph Bash can update itself: it downloads the next dbash-x.y.z.sh from GitHub, checks its sha256
 # and switches the start-menu entry to it (only after you say y).
 # After that it starts right away. Your chats, models and backups are never touched.
 set -euo pipefail
@@ -19,20 +19,20 @@ DESKTOP="$HOME/.local/share/applications/dbash.desktop"
 ICON_DIR="$HOME/.local/share/icons/hicolor/128x128/apps"
 
 melding() { # show a message in a KDE window when started from Dolphin, else in the terminal
-    if [ -t 1 ]; then echo "$1"; elif command -v kdialog >/dev/null; then kdialog --title DBash --msgbox "$1"; else echo "$1"; fi
+    if [ -t 1 ]; then echo "$1"; elif command -v kdialog >/dev/null; then kdialog --title Glyph Bash --msgbox "$1"; else echo "$1"; fi
 }
 
 if [ "${1:-}" = "--remove" ]; then
     rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/dbash" "$DESKTOP" "$ICON_DIR/dbash.png"
-    melding "DBash menu entry and unpacked copy removed. Your chats, models and backups are still there."
+    melding "Glyph Bash menu entry and unpacked copy removed. Your chats, models and backups are still there."
     exit 0
 fi
 
-if [ "$(uname -m)" != "x86_64" ]; then melding "DBash only runs on 64-bit PCs (x86_64)."; exit 1; fi
+if [ "$(uname -m)" != "x86_64" ]; then melding "Glyph Bash only runs on 64-bit PCs (x86_64)."; exit 1; fi
 
 # ---- unpack once (no FUSE needed) ----
 if [ ! -x "$APPDIR/AppRun" ]; then
-    [ -t 1 ] && echo "DBash $VERSIE: first start, unpacking (a few seconds)..."
+    [ -t 1 ] && echo "Glyph Bash $VERSIE: first start, unpacking (a few seconds)..."
     mkdir -p "$CACHE"
     TMP=$(mktemp -d "$CACHE/.uitpak.XXXX")
     trap 'rm -rf "$TMP"' EXIT
@@ -57,7 +57,7 @@ if [ "${1:-}" = "--menu" ]; then
     cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
-Name=DBash
+Name=Glyph Bash
 GenericName=Smart Terminal
 Comment=Smart Debian terminal with a local AI that helps you learn Linux
 Exec="$ZELF"
@@ -67,11 +67,11 @@ Categories=System;Utility;TerminalEmulator;
 Keywords=terminal;ai;debian;bash;
 EOF
     command -v update-desktop-database >/dev/null && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
-    melding "DBash is now in your start menu. It starts this file: $ZELF (keep it where it is)."
+    melding "Glyph Bash is now in your start menu. It starts this file: $ZELF (keep it where it is)."
 fi
 
 # ---- a start-menu entry that points at a file that is gone (an old AppImage, a moved .sh) now starts this one ----
-if [ "${1:-}" != "--menu" ] && [ -f "$DESKTOP" ] && grep -q '^Name=DBash' "$DESKTOP"; then
+if [ "${1:-}" != "--menu" ] && [ -f "$DESKTOP" ] && grep -qE '^Name=(DBash|Glyph Bash)$' "$DESKTOP"; then
     DOEL=$(sed -n 's/^Exec="\{0,1\}\([^"]*\)"\{0,1\}.*$/\1/p' "$DESKTOP" | head -n 1)
     if [ -n "$DOEL" ] && [ "$DOEL" != "$ZELF" ] && [ ! -e "$DOEL" ]; then
         sed -i "s|^Exec=.*|Exec=\"$ZELF\"|; /^TryExec=/d" "$DESKTOP"
@@ -80,6 +80,6 @@ fi
 
 # ---- start ----
 [ "${1:-}" = "--menu" ] && shift
-export DBASH_SH="$ZELF"          # lets DBash update this file
+export DBASH_SH="$ZELF"          # lets Glyph Bash update this file
 exec "$APPDIR/AppRun" "$@"
 __PAYLOAD__

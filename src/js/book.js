@@ -1,4 +1,4 @@
-/* DBash · book.js: log book, first-run wizard, command book, aliases. Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · book.js: log book, first-run wizard, command book, aliases. Part of the shared app logic (see js/README.md). */
 /* ---------- log book ---------- */
 const LKEY='dbash-log';let logOpen=false;
 function laadLog(){try{return JSON.parse(opslag.get(LKEY)||'[]')}catch(e){return[]}}
@@ -19,7 +19,7 @@ function toonLogSectie(box,zq){
   r.querySelector('.pijl').textContent=(logOpen||zq)?'▾':'▸';
   const fout=l.filter(x=>!x.ok).length;
   r.querySelector('.aantal').textContent='('+l.length+(fout?' · '+fout+'✗':'')+')';
-  r.title='Everything DBash ran';
+  r.title='Everything Glyph Bash ran';
   r.onclick=()=>{logOpen=!logOpen;toonLijst()};
   r.querySelector('.logexp').onclick=e=>{e.stopPropagation();const t=laadLog().slice().reverse().map(x=>new Date(x.tijd).toISOString()+'  '+(x.ok?'OK  ':'FAIL')+'  '+RISICO_NAAM[x.r].padEnd(6)+'  '+(x.punt?'#'+x.punt:'  ').padEnd(4)+'  '+x.c).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t+'\n'],{type:'text/plain'}));a.download='dbash-log.txt';a.click();regel('⤓ Log exported ('+laadLog().length+' lines).','l-ok')};
@@ -38,7 +38,7 @@ function toonLogSectie(box,zq){
   });
 }
 window.LOGKLAAR=true;toonLijst();
-document.querySelector('.wk.x').onclick=()=>regel('Close DBash with the window button (✕) of your desktop.','l-sys');
+document.querySelector('.wk.x').onclick=()=>regel('Close Glyph Bash with the window button (✕) of your desktop.','l-sys');
 document.addEventListener('click',e=>{if(!e.target.closest('#modelmenu')&&!e.target.closest('#modelwissel'))$('modelmenu').classList.remove('open')});
 // keep the screen from drifting sideways on phones
 ['screen','monitor','out'].forEach(id=>$(id).addEventListener('scroll',e=>{if(e.target.scrollLeft)e.target.scrollLeft=0}));
@@ -66,20 +66,20 @@ function toonWizard(){
   };
   const volgende=()=>{wizStap++;toonWizard()};
   if(wizStap===0){
-    kop(1,'WELCOME TO DBASH');
-    p('DBash is your smart Debian terminal: a local AI that helps with commands, a real terminal, and a ⟲ BACKUP box so you can always go back.');
+    kop(1,'WELCOME TO GLYPH BASH');
+    p('Glyph Bash is your smart Debian terminal: a local AI that helps with commands, a real terminal, and a ⟲ BACKUP box so you can always go back.');
     p('This setup takes about one minute. You can change everything later in ⚙.','klein');
     knoppen(false,volgende);
   }else if(wizStap===1){
     kop(2,'WHERE ARE YOUR MODELS?');
-    p('DBash looks for .llamafile models in this folder:');
+    p('Glyph Bash looks for .llamafile models in this folder:');
     const l=document.createElement('label');l.textContent='Models folder';d.appendChild(l);
     const i=document.createElement('input');i.type='text';i.value=S.mmap;i.oninput=()=>{S.mmap=i.value;$('mmap').value=i.value;bewaar()};d.appendChild(i);
     const ms=laadModellen();const lj=document.createElement('div');lj.className='lijstje';
     lj.textContent='Found '+ms.length+' model'+(ms.length===1?'':'s')+':\n';lj.style.whiteSpace='pre-wrap';
     ms.forEach(m=>lj.append((m.naam===S.model?'● ':'  ')+m.naam+'  '+m.gb+' GB  '+(past(m.gb)?'GPU ✓':'part CPU')+'\n'));
     d.appendChild(lj);
-    p('DBash also finds models in ~/Downloads.','klein');
+    p('Glyph Bash also finds models in ~/Downloads.','klein');
     const gm=document.createElement('button');gm.textContent='★ GET THE BEST MODELS FOR YOUR GPU';gm.style.marginTop='6px';
     gm.onclick=()=>{sluitWizard(true);regel('Setup closed. You can run it again later with: wizard','l-sys');hfBeste()};d.appendChild(gm);
     p('Finds the newest models on Hugging Face that fit your GPU, and downloads the one you pick.','klein');
@@ -95,15 +95,15 @@ function toonWizard(){
     const u=document.createElement('div');u.className='uitslag';d.appendChild(u);
     t.onclick=async()=>{u.textContent='Testing…';u.style.color='var(--dim)';await laadAI();
       if(aiKlaar){u.textContent='✓ The AI answers'+(S.gpu?' and runs on your GPU.':' (CPU mode).');u.style.color='var(--ok)'}
-      else{u.textContent='✗ No AI found yet. Start it with the command above and test again. You can also continue: DBash then runs in demo mode.';u.style.color='var(--warn)'}};
-    p('DBash starts the llamafile for you.','klein');
+      else{u.textContent='✗ No AI found yet. Start it with the command above and test again. You can also continue: Glyph Bash then runs in demo mode.';u.style.color='var(--warn)'}};
+    p('Glyph Bash starts the llamafile for you.','klein');
     knoppen(true,volgende);
   }else if(wizStap===3){
     kop(4,'BACKUPS');
-    p('Before you change something, tick ⟲ BACKUP at the bottom. DBash then makes a Timeshift backup of your system.');
+    p('Before you change something, tick ⟲ BACKUP at the bottom. Glyph Bash then makes a Timeshift backup of your system.');
     p('Everything OK afterwards? Untick it and the backup is deleted. Not OK? Press ⟲ ROLL BACK.');
     p('Your personal files in /home are never touched. Commands that change your system always ask first, and also offer: back up first.','klein');
-    p('Timeshift must be installed. Check it in ⚙ → SAFETY → TIMESHIFT (DBash can install it for you).','klein');
+    p('Timeshift must be installed. Check it in ⚙ → SAFETY → TIMESHIFT (Glyph Bash can install it for you).','klein');
     knoppen(true,volgende);
   }else{
     kop(5,'ALL SET!');
@@ -111,7 +111,7 @@ function toonWizard(){
     lj.textContent='Models:          '+S.mmap+'\nActive model:    '+S.model+'\nGPU:             '+(S.gpu?'on':'off')+'\nBackups:         ⟲ BACKUP box (Timeshift)'+'\nDownloads:       '+S.dlmap;
     d.appendChild(lj);
     p('Tip: just type a question. Type "help" for all commands.','klein');
-    knoppen(true,()=>{sluitWizard(true);regel('✓ Setup complete. Welcome to DBash!','l-ok')},'✓ FINISH');
+    knoppen(true,()=>{sluitWizard(true);regel('✓ Setup complete. Welcome to Glyph Bash!','l-ok')},'✓ FINISH');
   }
 }
 $('wizknop').onclick=()=>{$('panel').classList.remove('open');wizard(0)};
@@ -162,7 +162,7 @@ function schrijfAlias(a){opslag.set(AKEY,JSON.stringify(a));toonBoek()}
 function geldigeNaam(n){return /^[a-zA-Z0-9][\w.-]{0,30}$/.test(n)}
 function zetAlias(n,c,d,oud){
   if(!geldigeNaam(n))return 'Use only letters, numbers, - _ . (no spaces)';
-  if(INGEBOUWD.includes(n))return '"'+n+'" is a DBash command, pick another name';
+  if(INGEBOUWD.includes(n))return '"'+n+'" is a Glyph Bash command, pick another name';
   const a=laadAlias().filter(x=>x.n!==(oud||n));
   if(a.some(x=>x.n===n))return 'An alias "'+n+'" already exists';
   a.push({n,c,d:d||''});a.sort((x,y)=>x.n.localeCompare(y.n));schrijfAlias(a);return null;
@@ -191,7 +191,7 @@ function toonAliasSectie(box,zq){
   const r=document.createElement('div');r.className='map alias';
   r.innerHTML='<span class="pijl"></span><span class="mapico">⚡</span><span class="naam">Aliases</span><span class="aantal"></span><span class="acties"></span>';
   r.querySelector('.pijl').textContent=(aliasOpen||zq)?'▾':'▸';r.querySelector('.aantal').textContent='('+a.length+')';
-  r.title='Short names for long commands. Type the name in DBash to run it.';
+  r.title='Short names for long commands. Type the name in Glyph Bash to run it.';
   r.onclick=()=>{aliasOpen=!aliasOpen;toonBoek()};box.appendChild(r);
   if(!(aliasOpen||zq))return;
   if(!a.length){const x=document.createElement('div');x.className='leeg in';x.textContent='└─ (no aliases yet, click + ALIAS)';box.appendChild(x)}
@@ -205,7 +205,7 @@ function toonAliasSectie(box,zq){
     box.appendChild(d);
   });
 }
-function bashAliasTekst(){return '# >>> DBash aliases >>>\n'+laadAlias().map(x=>"alias "+x.n+"='"+x.c.replace(/'/g,"'\\''")+"'"+(x.d?'   # '+x.d:'')).join('\n')+'\n# <<< DBash aliases <<<'}
+function bashAliasTekst(){return '# >>> Glyph Bash aliases >>>\n'+laadAlias().map(x=>"alias "+x.n+"='"+x.c.replace(/'/g,"'\\''")+"'"+(x.d?'   # '+x.d:'')).join('\n')+'\n# <<< Glyph Bash aliases <<<'}
 function toonBoek(){
   const box=$('boeklijst');if(!box)return;box.innerHTML='';
   const b=laadBoek(),zq=($('zoekboek').value||'').toLowerCase().trim(),eigenOS=mijnOS();

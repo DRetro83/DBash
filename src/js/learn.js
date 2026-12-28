@@ -1,6 +1,6 @@
-/* DBash: the lesson engine (runs the lesson pack of lessons.js) and the checks of typed commands.
+/* Glyph Bash: the lesson engine (runs the lesson pack of lessons.js) and the checks of typed commands.
    Loaded last, after real.js. Works with and without AI, in the app and in the browser preview.
-   - Teacher role + a lesson: DBash shows each step, checks what you type, then a quiz and a cheat sheet.
+   - Teacher role + a lesson: Glyph Bash shows each step, checks what you type, then a quiz and a cheat sheet.
    - Coach role: the AI checks what you type. Explain role: the AI explains it in one line.  */
 (function () {
   const PAK = window.DBASH_LESSONS || { lessons: [] };
@@ -29,8 +29,8 @@
   window.lesContext = function () {
     if (!lesActief()) return '';
     const L = huidige(), st = stapNu();
-    if (!st) return ' DBash is running lesson ' + S.les.nu + ' "' + L.title + '" and the user is at the quiz of this lesson: do not give the answers away, explain the idea instead.';
-    return ' DBash runs a fixed lesson from its lesson pack and checks the exercises itself. Lesson ' + S.les.nu + ' "' + L.title + '", step ' + (S.les.stap + 1) + ' of ' + L.steps.length + ' "' + st.title + '". The step teaches: ' + kaal(st.explain) + ' The exercise: ' + kaal(st.task) + ' The right command is `' + st.answer + '`: give it only when the user asks for the answer. Help with this step only: explain, give a hint, answer questions. Never invent other exercises and never move on to the next step; DBash does that when its check passes. Practice files are in ~/DBash/Learn/l' + S.les.nu + '.';
+    if (!st) return ' Glyph Bash is running lesson ' + S.les.nu + ' "' + L.title + '" and the user is at the quiz of this lesson: do not give the answers away, explain the idea instead.';
+    return ' Glyph Bash runs a fixed lesson from its lesson pack and checks the exercises itself. Lesson ' + S.les.nu + ' "' + L.title + '", step ' + (S.les.stap + 1) + ' of ' + L.steps.length + ' "' + st.title + '". The step teaches: ' + kaal(st.explain) + ' The exercise: ' + kaal(st.task) + ' The right command is `' + st.answer + '`: give it only when the user asks for the answer. Help with this step only: explain, give a hint, answer questions. Never invent other exercises and never move on to the next step; Glyph Bash does that when its check passes. Practice files are in ~/DBash/Learn/l' + S.les.nu + '.';
   };
 
   /* ---------- lesson mode: practice-folder commands without sudo need no confirmation card ---------- */
@@ -42,7 +42,7 @@
 
   /* ---------- the list of lessons ---------- */
   window.toonLessen = function () {
-    regel('📚 DBash course · ' + LES.length + ' lessons · practice folder ' + PAK.folder + ' · works without AI', 'c-info');
+    regel('📚 Glyph Bash course · ' + LES.length + ' lessons · practice folder ' + PAK.folder + ' · works without AI', 'c-info');
     LES.forEach((L, i) => {
       const n = i + 1, klaar = S.les.klaar.includes(n), bezig = S.les.nu === n && S.les.actief;
       const k = regel('', 'l-sys'), r = document.createElement('div'); r.className = 'lesrij';
@@ -54,7 +54,7 @@
         b.textContent = S.les.klaar.includes(n) ? '✗ NOT DONE' : '✓ DONE'; tt.textContent = (S.les.klaar.includes(n) ? '✓ ' : '  ') + String(n).padStart(2) + '. ' + L.title + '  (' + L.steps.length + ' steps)' }, 'Mark the lesson as done or not done');
       r.append(tt, st, kl); k.appendChild(r);
     });
-    regel('   ' + S.les.klaar.length + ' of ' + LES.length + ' done. Type  learn N  to start lesson N,  learn stop  to pause. In a lesson you type the commands yourself; DBash checks them.', 'l-sys');
+    regel('   ' + S.les.klaar.length + ' of ' + LES.length + ' done. Type  learn N  to start lesson N,  learn stop  to pause. In a lesson you type the commands yourself; Glyph Bash checks them.', 'l-sys');
   };
 
   /* ---------- start, show a step, stop ---------- */
@@ -124,7 +124,7 @@
     else if (k.pwd && !regex(k.pwd).test(kortMap())) reden = 'you are in ' + (kortMap() || '?') + ', and this step wants you somewhere else.';
     else if (k.shell && window.shellStil) {
       const o = await shellStil(k.shell).catch(() => ({ code: 1 }));
-      if (o.code !== 0) reden = 'DBash looked, and the result is not there yet.';
+      if (o.code !== 0) reden = 'Glyph Bash looked, and the result is not there yet.';
     }
     if (reden) {
       S.les.fout = (S.les.fout || 0) + 1; bewaar();
@@ -198,6 +198,6 @@
     '.lesknoppen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lesknop{font:inherit;font-size:.85em;background:none;color:var(--fg);border:1px solid var(--dim);padding:1px 8px;cursor:pointer}.lesknop:hover{border-color:var(--accent);color:var(--accent)}';
   document.head.appendChild(css);
 
-  // a lesson that was running when DBash closed
+  // a lesson that was running when Glyph Bash closed
   if (lesActief()) setTimeout(() => regel('📚 Lesson ' + S.les.nu + ' is still open (step ' + (S.les.stap + 1) + '). Type  learn ' + S.les.nu + '  to continue, or  learn stop.', 'l-tl'), 3000);
 })();

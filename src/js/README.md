@@ -1,4 +1,4 @@
-# src/js: the screen of DBash
+# src/js: the screen of Glyph Bash
 
 Plain JavaScript, no framework and no build step. The files are loaded in this order (see `../index.html`);
 they share one global scope, so a later file can use what an earlier file defines.
@@ -10,7 +10,7 @@ they share one global scope, so a later file can use what an earlier file define
 | `files.js` | file cards: the AI proposes a whole file, you see the difference |
 | `web.js` | reader mode and web search |
 | `ai.js` | the AI: prompt layers, roles, memory, asking a question |
-| `input.js` | the prompt: what you type, DBash commands, keys, Tab |
+| `input.js` | the prompt: what you type, Glyph Bash commands, keys, Tab |
 | `chats.js` | conversations and their folders |
 | `models.js` | downloads, the models folder, Hugging Face, model updates |
 | `run.js` | running commands: risk labels, y/n questions, RUN ALL, backup, explain |

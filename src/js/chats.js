@@ -1,4 +1,4 @@
-/* DBash · chats.js: conversations and their folders. Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · chats.js: conversations and their folders. Part of the shared app logic (see js/README.md). */
 /* ---------- saving conversations ---------- */
 let huidigId=null;
 const GKEY='debhelp-gesprekken';

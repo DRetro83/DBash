@@ -1,4 +1,4 @@
-/* DBash: the loading screen. A big pixel logo and a short list of real checks
+/* Glyph Bash: the loading screen. A big pixel logo and a short list of real checks
    (terminal, AI engine, model, backup, lessons, updates), about 2 seconds at start.
    Any key or click skips it. Off: ⚙ → LOOK → "Loading screen at start". Loaded last. */
 (function () {
@@ -12,22 +12,30 @@
     B: ['1111110', '1111111', '1100011', '1111110', '1111110', '1100011', '1111111', '1111110'],
     A: ['0111110', '1111111', '1100011', '1100011', '1111111', '1111111', '1100011', '1100011'],
     S: ['0111111', '1111111', '1100000', '1111110', '0111111', '0000011', '1111111', '1111110'],
-    H: ['1100011', '1100011', '1100011', '1111111', '1111111', '1100011', '1100011', '1100011']
+    H: ['1100011', '1100011', '1100011', '1111111', '1111111', '1100011', '1100011', '1100011'],
+    G: ['0111111', '1111111', '1100000', '1100000', '1100111', '1100011', '1111111', '0111110'],
+    L: ['1100000', '1100000', '1100000', '1100000', '1100000', '1100000', '1111111', '1111111'],
+    Y: ['1100011', '1100011', '1100011', '1111111', '0111110', '0011100', '0011100', '0011100'],
+    P: ['1111110', '1111111', '1100011', '1100011', '1111111', '1111110', '1100000', '1100000']
   };
   function logoSvg(woord) {
-    const P = 10, px = []; let x0 = 0;
-    for (const ch of woord) { LETTERS[ch].forEach((rij, r) => [...rij].forEach((v, c) => { if (v === '1') px.push([x0 + c * P, r * P]) })); x0 += 8 * P }
-    const w = x0 - P, h = 8 * P;
+    // one line per word ("GLYPH BASH" = two lines), every line centred under the widest
+    const P = 10, px = [], regels = woord.split(' '), breed = Math.max(...regels.map(r => r.length)) * 8 * P - P;
+    regels.forEach((rw, ri) => {
+      let x0 = (breed - (rw.length * 8 * P - P)) / 2; const y0 = ri * 10 * P;
+      for (const ch of rw) { LETTERS[ch].forEach((rij, r) => [...rij].forEach((v, c) => { if (v === '1') px.push([x0 + c * P, y0 + r * P]) })); x0 += 8 * P }
+    });
+    const w = breed, h = (regels.length * 10 - 2) * P;
     const rects = (dx, dy, g) => px.map(([x, y]) => `<rect x="${x + dx - g}" y="${y + dy - g}" width="${P + 2 * g}" height="${P + 2 * g}"/>`).join('');
-    return `<svg class="splogo" viewBox="-6 -6 ${w + 18} ${h + 18}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="DBASH">` +
-      `<defs><linearGradient id="splg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${h}"><stop offset="0" stop-color="#f6d468"/><stop offset=".5" stop-color="#e0b030"/><stop offset="1" stop-color="#b8841a"/></linearGradient></defs>` +
+    return `<svg class="splogo" viewBox="-6 -6 ${w + 18} ${h + 18}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="GLYPH BASH">` +
+      `<defs><linearGradient id="splg" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="0" y2="${10 * P}"><stop offset="0" stop-color="#f6d468"/><stop offset=".4" stop-color="#e0b030"/><stop offset=".8" stop-color="#b8841a"/><stop offset="1" stop-color="#b8841a"/></linearGradient></defs>` +
       `<g fill="#120e09">${rects(6, 6, 2)}</g><g fill="#6b4a14">${rects(6, 6, 0)}</g><g fill="#120e09">${rects(0, 0, 2)}</g><g fill="url(#splg)">${rects(0, 0, 0)}</g></svg>`;
   }
 
   /* ---------- the screen ---------- */
   const el = document.createElement('div'); el.id = 'splash';
   const thuis = () => window.THUIS ? '/home/' + (S.sys_user || 'you') : '/home/you';
-  el.innerHTML = logoSvg('DBASH') + `<div class="spver">version ${DBASH_VERSIE} · <span id="sppad">${ECHT ? '' : '/home/you'}</span></div><div class="splijst"></div><div class="spbalk"><i></i></div><div class="spvoet"><span class="spstat">checking<span class="spknip">_</span></span><span>Press any key to skip</span></div>`;
+  el.innerHTML = logoSvg('GLYPH BASH') + `<div class="spver">version ${DBASH_VERSIE} · <span id="sppad">${ECHT ? '' : '/home/you'}</span></div><div class="splijst"></div><div class="spbalk"><i></i></div><div class="spvoet"><span class="spstat">checking<span class="spknip">_</span></span><span>Press any key to skip</span></div>`;
   const lijst = el.querySelector('.splijst'), balk = el.querySelector('.spbalk i'), stat = el.querySelector('.spstat');
   (document.querySelector('.screen') || document.body).appendChild(el);
 

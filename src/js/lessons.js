@@ -1,5 +1,5 @@
-/* DBash lesson pack: fixed, hand-checked Linux lessons.
-   DBash itself shows every step and checks the exercises (no AI needed). The AI gets the
+/* Glyph Bash lesson pack: fixed, hand-checked Linux lessons.
+   Glyph Bash itself shows every step and checks the exercises (no AI needed). The AI gets the
    current step as context, so it explains the same thing and never invents other exercises.
    Format: see lessons/README.md in the repository. Practice files live in ~/DBash/Learn/lN.
 
@@ -8,7 +8,7 @@
      ok:    true = exit code 0 (default) · false = the command must fail · null = do not care
      out:   regex on the output (colours removed)
      pwd:   regex on the current folder, written with ~ for your home folder
-     shell: a bash test that DBash runs after the command (exit code 0 = passed)          */
+     shell: a bash test that Glyph Bash runs after the command (exit code 0 = passed)          */
 window.DBASH_LESSONS = {
   version: 1,
   folder: '~/DBash/Learn',
@@ -120,7 +120,7 @@ window.DBASH_LESSONS = {
         answer: 'rm *.txt', check: { shell: 'cd "$HOME/DBash/Learn/l2" && test ! -e a.txt && test ! -e b.txt && test -f c.log' },
         hint: 'rm, a space, *.txt', done: 'a.txt and b.txt are gone; c.log stayed because it does not end in .txt. Tip: try ls *.txt first to see what a wildcard matches.' },
       { title: 'Delete a folder',
-        explain: 'A folder with files in it needs `rm -r` (*recursive*: the folder and everything in it). DBash marks this as DANGER and asks you first. That is right: `rm -r` on the wrong folder can wipe a lot.',
+        explain: 'A folder with files in it needs `rm -r` (*recursive*: the folder and everything in it). Glyph Bash marks this as DANGER and asks you first. That is right: `rm -r` on the wrong folder can wipe a lot.',
         task: 'Delete the notes folder: `rm -r notes`',
         answer: 'rm -r notes', check: { shell: 'test ! -e "$HOME/DBash/Learn/l2/notes"' },
         hint: 'rm -r notes', done: 'The folder and both files are gone.' }
@@ -189,7 +189,7 @@ window.DBASH_LESSONS = {
       { title: 'Keep a file private', explain: 'Permissions can also be written as numbers: r = 4, w = 2, x = 1, added up per group. So 6 = rw, 4 = r, 0 = nothing. `600` = only you may read and write.',
         task: 'Make the diary private: `chmod 600 diary.txt`', answer: 'chmod 600 diary.txt', check: { shell: '[ "$(stat -c %a "$HOME/DBash/Learn/l4/diary.txt")" = 600 ]' }, hint: 'chmod 600 diary.txt', done: 'ls -l now shows -rw------- for diary.txt.' },
       { title: 'sudo', explain: '`sudo` runs one command as **root**, the administrator, after your password. Root may do everything, also break the system. So: only use sudo when a command really needs it (installing, system settings), and read the command first.',
-        task: '`sudo whoami`', answer: 'sudo whoami', check: { typed: '^sudo\\s+whoami$', out: '(^|\\n)root\\b' }, hint: 'sudo whoami (DBash asks your password)', done: 'For that one command you were root. Right after, you are yourself again.' }
+        task: '`sudo whoami`', answer: 'sudo whoami', check: { typed: '^sudo\\s+whoami$', out: '(^|\\n)root\\b' }, hint: 'sudo whoami (Glyph Bash asks your password)', done: 'For that one command you were root. Right after, you are yourself again.' }
     ],
     quiz: [
       { q: 'What does the x in rwx allow?', options: ['delete the file', 'run the file as a program', 'read the file'], answer: 1, why: 'x = execute.' },
@@ -212,7 +212,7 @@ window.DBASH_LESSONS = {
         task: '`apt show cowsay`', answer: 'apt show cowsay', check: { typed: '^apt\\s+show\\s+cowsay', out: 'Description' }, hint: 'apt show cowsay', done: 'Read the Description: always check a package before you install it.' },
       { title: 'Is it installed? Can it be?', explain: '`apt-cache policy` shows the **Installed** version (or none) and the **Candidate**: the version you would get. Candidate: (none) means the package is not in your sources.',
         task: '`apt-cache policy cowsay`', answer: 'apt-cache policy cowsay', check: { typed: '^apt-cache\\s+policy\\s+cowsay', out: 'Candidate' }, hint: 'apt-cache policy cowsay', done: 'Installed: (none), and there is a Candidate, so you can install it.' },
-      { title: 'Install', explain: 'Installing changes the system, so it needs `sudo`. DBash asks you first, like it does for every change.',
+      { title: 'Install', explain: 'Installing changes the system, so it needs `sudo`. Glyph Bash asks you first, like it does for every change.',
         task: '`sudo apt install cowsay`', answer: 'sudo apt install cowsay', check: { typed: '^sudo\\s+apt(-get)?\\s+install\\b.*cowsay', shell: 'dpkg -s cowsay 2>/dev/null | grep -q "^Status: install ok installed"' }, hint: 'sudo apt install cowsay', done: 'Look for "Setting up cowsay" in the output: that line means it worked.' },
       { title: 'Use it', explain: 'Debian puts games and toys in /usr/games. If `cowsay` is not found, type the full path: `/usr/games/cowsay Hello`.',
         task: '`cowsay Hello`', answer: 'cowsay Hello', check: { typed: '^(/usr/games/)?cowsay\\b', out: 'Hello' }, hint: 'cowsay Hello  (or /usr/games/cowsay Hello)', done: 'A talking cow. Silly, but now you know how installing works.' },
@@ -221,7 +221,7 @@ window.DBASH_LESSONS = {
       { title: 'Remove', explain: '`apt remove` removes a package; `apt purge` also removes its system settings. `sudo apt autoremove` cleans up packages that nothing needs anymore.',
         task: '`sudo apt remove cowsay`', answer: 'sudo apt remove cowsay', check: { typed: '^sudo\\s+apt(-get)?\\s+(remove|purge)\\b.*cowsay', shell: '! dpkg -s cowsay 2>/dev/null | grep -q "^Status: install ok installed"' }, hint: 'sudo apt remove cowsay', done: 'Gone again. Your system is as it was.' },
       { title: 'Updates', explain: '`sudo apt update` refreshes the list of packages, `sudo apt upgrade` installs the updates. First see what is waiting (read-only):',
-        task: '`apt list --upgradable`', answer: 'apt list --upgradable', check: { typed: '^apt\\s+list\\s+--upgradable' }, hint: 'apt list --upgradable', done: 'Tip: type upgrade in DBash for the all-in-one update command from your command book.' }
+        task: '`apt list --upgradable`', answer: 'apt list --upgradable', check: { typed: '^apt\\s+list\\s+--upgradable' }, hint: 'apt list --upgradable', done: 'Tip: type upgrade in Glyph Bash for the all-in-one update command from your command book.' }
     ],
     quiz: [
       { q: 'Why does `apt search` work without sudo, but `apt install` not?', options: ['search is faster', 'search only reads; install changes the system', 'install needs the internet'], answer: 1, why: 'Reading is allowed for everybody; changing the system needs root.' },
@@ -271,7 +271,7 @@ window.DBASH_LESSONS = {
       { title: 'Make an error', explain: 'An error message has the program name first, then what went wrong. Read the **last** part: that is usually the reason.',
         task: '`ls /does-not-exist`  (this fails on purpose)', answer: 'ls /does-not-exist', check: { typed: '^ls\\s+/does-not-exist', ok: false, out: 'No such file' }, hint: 'ls /does-not-exist', done: '"No such file or directory": the folder does not exist. Clear.' },
       { title: 'The exit code', explain: 'Every command ends with a number, the **exit code**: 0 = it worked, anything else = a problem. `$?` holds the code of the command before.',
-        task: '`echo $?`', answer: 'echo $?', check: { typed: '^echo\\s+\\$\\?$', out: '(^|\\n)\\s*[1-9]\\d*\\s*($|\\n)' }, hint: 'echo, a space, a dollar sign and a question mark.', done: 'Not 0, so ls failed. DBash shows this as [exit code …] under a failed command.' },
+        task: '`echo $?`', answer: 'echo $?', check: { typed: '^echo\\s+\\$\\?$', out: '(^|\\n)\\s*[1-9]\\d*\\s*($|\\n)' }, hint: 'echo, a space, a dollar sign and a question mark.', done: 'Not 0, so ls failed. Glyph Bash shows this as [exit code …] under a failed command.' },
       { title: 'Errors into a file', explain: 'Programs have two outputs: normal output and errors. `>` catches only normal output; `2>` catches the errors.',
         task: '`ls /does-not-exist 2> ~/DBash/Learn/l7/errors.txt`', answer: 'ls /does-not-exist 2> ~/DBash/Learn/l7/errors.txt', check: { typed: '2>', ok: null, shell: 'test -s "$HOME/DBash/Learn/l7/errors.txt"' }, hint: 'The ls from before, then 2> and the file.', done: 'The screen stayed empty: the error went into the file.' },
       { title: 'Read it back', explain: 'Check what landed in the file.',
@@ -308,7 +308,7 @@ window.DBASH_LESSONS = {
         task: '`du -ah ~/DBash/Learn/l8 | sort -h | tail -n 3`', answer: 'du -ah ~/DBash/Learn/l8 | sort -h | tail -n 3', check: { typed: '^du\\b.*\\|\\s*sort\\s+-\\w*h', out: 'big\\.bin' }, hint: 'du -ah ~/DBash/Learn/l8 | sort -h | tail -n 3', done: 'big.bin is the biggest file; the last line is the whole folder.' },
       { title: 'What is mounted where?', explain: 'A disk becomes usable once it is **mounted** on a folder (its mount point). `/` is the root of everything.',
         task: '`findmnt /`', answer: 'findmnt /', check: { typed: '^findmnt\\b' }, hint: 'findmnt /', done: 'SOURCE is the partition, FSTYPE the file system (ext4, btrfs…).' },
-      { title: 'Mounted at boot', explain: '/etc/fstab lists which disks are mounted at boot: one line per disk with its UUID, mount point, type and options. A wrong line can stop your PC from booting, so read it but only change it with care (DBash shows changes as a diff first).',
+      { title: 'Mounted at boot', explain: '/etc/fstab lists which disks are mounted at boot: one line per disk with its UUID, mount point, type and options. A wrong line can stop your PC from booting, so read it but only change it with care (Glyph Bash shows changes as a diff first).',
         task: '`cat /etc/fstab`', answer: 'cat /etc/fstab', check: { typed: '^cat\\s+/etc/fstab' }, hint: 'cat /etc/fstab', done: 'Lines starting with # are comments. The option nofail lets a PC boot even when that disk is missing.' },
       { title: 'Memory', explain: 'Not a disk, but often asked together: `free -h` shows RAM and swap. **available** is what programs can still use.',
         task: '`free -h`', answer: 'free -h', check: { typed: '^free\\s+-\\w*h' }, hint: 'free -h', done: 'Linux uses free RAM as a cache, so "free" looks low. Look at "available".' }
@@ -469,7 +469,7 @@ window.DBASH_LESSONS = {
       { title: 'Your own ~/.ssh', explain: 'Your real keys live in ~/.ssh: id_ed25519 (private), id_ed25519.pub, known_hosts (servers you trust) and maybe config. This step only reads. The folder may not exist yet: that is fine.',
         task: '`ls -la ~/.ssh`', answer: 'ls -la ~/.ssh', check: { typed: '^ls\\b.*\\.ssh', ok: null }, hint: 'ls -la ~/.ssh', done: 'Make your real key later with ssh-keygen -t ed25519 (Enter for the default file, and choose a passphrase).' },
       { title: 'Connecting, without connecting', explain: 'You connect with `ssh user@host`, and `ssh-copy-id user@host` puts your public key on that server. `ssh -G host` shows the settings ssh *would* use, without connecting: a safe way to see it.',
-        task: '`ssh -G example.com | head -n 5`', answer: 'ssh -G example.com | head -n 5', check: { typed: '^ssh\\s+-G\\b', out: 'hostname' }, hint: 'ssh -G example.com | head -n 5', done: 'In DBash, ssh opens in the full-screen panel, so you can work on the other PC right here.' }
+        task: '`ssh -G example.com | head -n 5`', answer: 'ssh -G example.com | head -n 5', check: { typed: '^ssh\\s+-G\\b', out: 'hostname' }, hint: 'ssh -G example.com | head -n 5', done: 'In Glyph Bash, ssh opens in the full-screen panel, so you can work on the other PC right here.' }
     ],
     quiz: [
       { q: 'Which file do you give to a server?', options: ['demo_key', 'demo_key.pub', 'known_hosts'], answer: 1, why: 'The public key (.pub). The private key never leaves your PC.' },

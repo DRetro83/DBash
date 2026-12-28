@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DBash · get the best and newest AI models for your GPU
+# Glyph Bash · get the best and newest AI models for your GPU
 # - the newest llamafile engine from GitHub (needed for .gguf models)
 # - recommended GGUF models, found on Hugging Face when you run this
 #   (so the newest versions, not names that were typed in long ago)
@@ -105,7 +105,7 @@ model() {
 
 # ---------- menu ----------
 echo
-echo "${b}DBash · best and newest AI models for a 16 GB GPU${r}"
+echo "${b}Glyph Bash · best and newest AI models for a 16 GB GPU${r}"
 echo "${d}Downloads go to $MAP · nothing is installed on your system${r}"
 echo
 echo "  0) llamafile engine (newest)  — needed for .gguf models"
@@ -124,5 +124,5 @@ for k in $keus; do
   else echo "${y}  ? unknown choice: $k${r}"; fi
   echo
 done
-echo "${g}${b}Done.${r} Open DBash: the new models appear under LIBRARY → Models."
+echo "${g}${b}Done.${r} Open Glyph Bash: the new models appear under LIBRARY → Models."
 echo "${d}Tip: big models (13–15 GB) leave little room for AI memory: use 8,000 or 16,000 tokens in ⚙ → AI.${r}"

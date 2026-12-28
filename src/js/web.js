@@ -1,4 +1,4 @@
-/* DBash · web.js: reader mode and web search (DuckDuckGo). Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · web.js: reader mode and web search (DuckDuckGo). Part of the shared app logic (see js/README.md). */
 /* ---------- reader mode ---------- */
 const DEMO_PAGINAS={
  'github.com/GloriousEggroll/proton-ge-custom/releases':{titel:'Releases · GloriousEggroll/proton-ge-custom',blokken:[
@@ -34,7 +34,7 @@ async function leesModus(url){
   catch(e){pagina=demoPagina(url);demo=!!pagina}
   laden.remove();
   if(!pagina){
-    const p=document.createElement('p');p.textContent='[preview] This page cannot be loaded from a web page (the site blocks it). In the real app DBash fetches every page and shows it here as text.';p.style.color='var(--dim)';b.appendChild(p);
+    const p=document.createElement('p');p.textContent='[preview] This page cannot be loaded from a web page (the site blocks it). In the real app Glyph Bash fetches every page and shows it here as text.';p.style.color='var(--dim)';b.appendChild(p);
   }else{
     const h=document.createElement('h1');h.textContent=pagina.titel;b.appendChild(h);
     let nr=0;const links=[];
@@ -178,7 +178,7 @@ async function zoekWeb(q){
 }
 function toonBronnen(res){
   res.forEach((r,i)=>{const b=regel('','bron');const n=document.createElement('span');n.className='nr';n.textContent='['+(i+1)+'] ';b.append(n,r.titel+'  ');tekstMetLinks(b,r.url||'');
-    if(r.url){if(S.lees){const l=document.createElement('button');l.className='openknop';l.textContent='≡ READ';l.title='Reader mode inside DBash';l.onclick=e=>{e.stopPropagation();leesModus(r.url)};b.append(' ',l)}
+    if(r.url){if(S.lees){const l=document.createElement('button');l.className='openknop';l.textContent='≡ READ';l.title='Reader mode inside Glyph Bash';l.onclick=e=>{e.stopPropagation();leesModus(r.url)};b.append(' ',l)}
       const o=document.createElement('button');o.className='openknop';o.textContent='↗ OPEN';o.title='Open in your browser';o.onclick=e=>{e.stopPropagation();openInBrowser(r.url)};b.append(' ',o)}});
 }
 function webContext(res){

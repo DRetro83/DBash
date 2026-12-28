@@ -1,4 +1,4 @@
-/* ---------- preview mode (a normal browser, no DBash app): simulated backups and demo answers ---------- */
+/* ---------- preview mode (a normal browser, no Glyph Bash app): simulated backups and demo answers ---------- */
 if(!window.__TAURI__){
 /* ---------- phone preview: ⟲ BACKUP box (simulated Timeshift) ---------- */
 (function(){
@@ -67,13 +67,13 @@ if(!window.__TAURI__){
   document.head.appendChild(st);zet();
   // settings text
   const ta=$('ts_aan');if(ta){const ch=ta.closest('.chk');const info=ch.nextElementSibling;ch.remove();
-    info.innerHTML='Use the <b>⟲ BACKUP</b> box at the bottom, like the WEB box: tick it before you change something = DBash makes a Timeshift backup. Everything OK? Untick it = the backup is deleted. Not OK? ⟲ ROLL BACK. Your files in /home are never touched.'}
+    info.innerHTML='Use the <b>⟲ BACKUP</b> box at the bottom, like the WEB box: tick it before you change something = Glyph Bash makes a Timeshift backup. Everything OK? Untick it = the backup is deleted. Not OK? ⟲ ROLL BACK. Your files in /home are never touched.'}
   $('ts_status').textContent='[preview] Timeshift is simulated on this page.';
   // commands: no automatic restore points anymore, confirmation offers BACKUP FIRST
   window.voerUit=function(c,bevestigd,echtOk){
     if(!c)return;{const ex=expandAlias(c);if(ex&&ex.cmd!==c){regel('⚡ '+ex.a.n+' → '+ex.cmd,'l-tl');c=ex.cmd}}
     {const ph=plekhouder(c);if(ph){inp.value='!'+c;inp.focus();inp.setSelectionRange(ph[0]+1,ph[1]+1);regel('✎ Fill in the selected part first. The command is in the prompt for you.','l-warn');return null}}
-    {const zp=c.replace(/\s*\|\s*(less|more)\s*$/,'');if(zp!==c){regel('   (removed the pager: DBash shows long output in a fold)','l-sys');c=zp}}
+    {const zp=c.replace(/\s*\|\s*(less|more)\s*$/,'');if(zp!==c){regel('   (removed the pager: Glyph Bash shows long output in a fold)','l-sys');c=zp}}
     const r=risico(c);
     if(r!=='safe'&&!echtOk){
       kaart((r==='danger'?'⚠ DANGER: "'+c+'" can destroy data or break your system.':'⚠ "'+c+'" changes your system.')+
@@ -96,7 +96,7 @@ if(!window.__TAURI__){
   {const o2=window.simuleer;window.simuleer=c=>/^pwd\b/.test(c)?{ok:true,out:'/home/you'}:/^sudo apt instal\s/.test(c)?{ok:false,out:'E: Invalid operation instal'}:/^apt search vlc/.test(c)?{ok:true,out:'vlc/stable 3.0.21 amd64\n  multimedia player and streamer\nvlc-bin/stable 3.0.21 amd64\n  binaries from VLC'}:o2(c)}
   window.heeftBackup=()=>!!BK;window.maakBackupNu=()=>maak();
   window.toonPunten=function(){regel(BK?'⟲ Backup '+BK.naam+' made '+datumTekst(BK.datum)+'. Untick ⟲ BACKUP to delete it, or ⟲ ROLL BACK.':'No backup active. Tick ⟲ BACKUP at the bottom to make one.',BK?'l-tl':'l-sys')};
-  setTimeout(()=>{regel('');regel('📱 Preview of DBash '+DBASH_VERSIE+' · AI roles. Click 🎓 FREE at the bottom to switch role (Free → Explain → Coach → Teacher), then ask: how do I install vlc  (or in Dutch: hoe installeer ik vlc). In COACH, type the command yourself. Type  learn  for the lessons. Also: demo2, demo, demo1. Any password works.','c-info');
+  setTimeout(()=>{regel('');regel('📱 Preview of Glyph Bash '+DBASH_VERSIE+' · AI roles. Click 🎓 FREE at the bottom to switch role (Free → Explain → Coach → Teacher), then ask: how do I install vlc  (or in Dutch: hoe installeer ik vlc). In COACH, type the command yourself. Type  learn  for the lessons. Also: demo2, demo, demo1. Any password works.','c-info');
     if(BK)regel('⟲ Backup '+BK.naam+' is still active. Untick ⟲ BACKUP when everything is OK.','l-tl')},2500);
 })();
 

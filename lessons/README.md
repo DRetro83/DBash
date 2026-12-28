@@ -1,14 +1,14 @@
-# The DBash lesson pack
+# The Glyph Bash lesson pack
 
-The lessons are in [`src/js/lessons.js`](../src/js/lessons.js). They are plain data that DBash runs itself (see [`src/js/learn.js`](../src/js/learn.js)), with or without an AI.
+The lessons are in [`src/js/lessons.js`](../src/js/lessons.js). They are plain data that Glyph Bash runs itself (see [`src/js/learn.js`](../src/js/learn.js)), with or without an AI.
 
 **Why fixed lessons, and not lessons an AI makes up?** A small local AI can be confidently wrong, and a beginner cannot tell. Fixed lessons are written once, checked, and tested for real in bash by `npm test`. The AI still helps: it gets the current step as context, so it explains *that* step in other words and gives hints. It is told never to invent other exercises.
 
 ## How a lesson runs
 
-1. `learn 3` starts lesson 3. DBash runs its `setup` (practice files in `~/DBash/Learn/l3`) and shows the `intro`.
+1. `learn 3` starts lesson 3. Glyph Bash runs its `setup` (practice files in `~/DBash/Learn/l3`) and shows the `intro`.
 2. For every step it shows the `title`, the `explain` text and the `task`.
-3. The user types a command. DBash runs it in the real terminal, then checks it against the step's `check`:
+3. The user types a command. Glyph Bash runs it in the real terminal, then checks it against the step's `check`:
    - a command that does not look like an attempt at this step gets a friendly "not the exercise" and does not count. It counts as an attempt when it matches `typed`, or, without `typed`, when its first word is the same as in `answer`;
    - a wrong attempt gets "Not yet" with the reason, and the `hint`. From the second try on, it also points to 👁 SHOW ME, which puts `answer` in the prompt;
    - a right attempt shows `done` and goes to the next step.
@@ -49,7 +49,7 @@ A step passes when **all** parts of its `check` pass:
 | `ok` | `true` (default): exit code 0 · `false`: the command must fail · `null`: do not care |
 | `out` | regex on the output (colours removed) |
 | `pwd` | regex on the current folder, with your home folder written as `~` (e.g. `'^~/DBash/Learn/l1$'`) |
-| `shell` | a bash test that DBash runs after the command; exit code 0 = passed. Use `$HOME`, never `~` or sudo |
+| `shell` | a bash test that Glyph Bash runs after the command; exit code 0 = passed. Use `$HOME`, never `~` or sudo |
 
 Every step needs at least one of `typed`, `pwd` or `shell`. Prefer checking the **result** (`shell`, `pwd`, `out`) over the exact words (`typed`): there are often several right ways to do something.
 
@@ -68,4 +68,4 @@ Every step needs at least one of `typed`, `pwd` or `shell`. Prefer checking the 
 npm test
 ```
 
-`tests/lessons.test.js` checks the format. It also runs every step that needs no sudo or network in a real bash shell with a temporary home folder, and the step's checks must pass. Steps with `sudo`, `apt`, `systemctl`, `journalctl` and the like are skipped there. Try those yourself in DBash.
+`tests/lessons.test.js` checks the format. It also runs every step that needs no sudo or network in a real bash shell with a temporary home folder, and the step's checks must pass. Steps with `sudo`, `apt`, `systemctl`, `journalctl` and the like are skipped there. Try those yourself in Glyph Bash.

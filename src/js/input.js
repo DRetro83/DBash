@@ -1,4 +1,4 @@
-/* DBash · input.js: the prompt: what you type, DBash commands, keys, Tab. Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · input.js: the prompt: what you type, Glyph Bash commands, keys, Tab. Part of the shared app logic (see js/README.md). */
 /* ---------- the prompt: what you type ---------- */
 const invoerRij=document.createElement('div');invoerRij.className='inrow';
 invoerRij.innerHTML='<span><span class="p-user">you@debian</span><span class="p-dol">:</span><span class="p-pad">~</span><span class="p-dol">$ </span></span><textarea id="in" rows="1" autocomplete="off" spellcheck="false"></textarea>';
@@ -15,7 +15,7 @@ const HULP=`Commands:
   !web <words>   search DuckDuckGo yourself
   !get <url>     download a file (always asks first)
   !open <site>   open a website (reader mode or browser)
-  !read <site>   show a website as text inside DBash
+  !read <site>   show a website as text inside Glyph Bash
   help           this help
   clear          clear the screen
   settings       open the settings panel
@@ -27,7 +27,7 @@ const HULP=`Commands:
   unalias <name> remove an alias
   <alias>        just type an alias name (e.g. heroic) to run its command
   downloads      list everything you downloaded
-  log            everything DBash ran (time, risk, backup)
+  log            everything Glyph Bash ran (time, risk, backup)
   explain <cmd>  let the AI explain a command part by part
   backup         save settings, chats, book and aliases to one file
   models         list your models · use <nr> to switch
@@ -97,7 +97,7 @@ inp.addEventListener('keydown',e=>{
   }
   if(e.key==='l'&&e.ctrlKey){e.preventDefault();wisScherm();return}
 },true);
-// Tab without file names: DBash commands, your aliases and your history
+// Tab without file names: Glyph Bash commands, your aliases and your history
 function tabUitHistorie(v){
   const pool=[...new Set([...AANVUL,...laadAlias().map(x=>x.n),...Object.keys(window.BASH_ALIASSEN||{}),...cmdHist.slice().reverse()])];
   const m=pool.filter(x=>x.startsWith(v)&&x!==v);
@@ -148,7 +148,7 @@ inp.addEventListener('keydown',async e=>{
   else if(/^hf\s+\S/.test(v))hfZoek(v.replace(/^hf\s+/,''));
   else if(v==='learn'||v==='lessons')toonLessen();
   else if(v==='learn stop'&&window.stopLes)stopLes();
-  else if(v==='update'||v==='update dbash'){if(window.dbashUpdate)dbashUpdate(true);else regel('[preview] In the app this checks GitHub for a new DBash version.','l-sys')}
+  else if(v==='update'||v==='update dbash'){if(window.dbashUpdate)dbashUpdate(true);else regel('[preview] In the app this checks GitHub for a new Glyph Bash version.','l-sys')}
   else if(/^learn\s+\d+$/.test(v)&&+v.split(/\s+/)[1]>=1&&+v.split(/\s+/)[1]<=LESSEN.length)startLes(+v.split(/\s+/)[1]);
   else if(/^role\s+(free|explain|coach|teacher)$/.test(v))zetRol(v.split(/\s+/)[1]);
   else if(v==='log'){const l=laadLog();if(!l.length)regel('Nothing run yet.');l.slice(0,25).reverse().forEach(x=>regel(datumTekst(x.tijd)+'  '+(x.ok?'✓':'✗')+'  '+RISICO_NAAM[x.r].padEnd(6)+' '+(x.punt?('#'+x.punt).padEnd(4):'    ')+x.c,x.ok?(x.r==='safe'?'l-sys':'l-warn'):'l-err'))}

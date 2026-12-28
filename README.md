@@ -1,6 +1,6 @@
 <div align="center">
 
-![DBash](docs/img/banner.png)
+![Glyph Bash](docs/img/banner.png)
 
 **A smart Linux terminal with a local AI that helps you learn, and asks before it changes anything.**
 
@@ -10,38 +10,38 @@ Debian · Ubuntu · Mint · (Arch) · runs on your own PC · no cloud, no accoun
 
 </div>
 
-## What is DBash?
+## What is Glyph Bash?
 
-DBash is a real terminal (bash, like in Konsole) with an AI assistant built in. The AI runs **on your own computer**, so your questions never leave your PC.
+Glyph Bash is a real terminal (bash, like in Konsole) with an AI assistant built in. The AI runs **on your own computer**, so your questions never leave your PC.
 
 - **Ask in plain words.** For example: *is bluetooth working?*, *install Steam* or *why is my disk full?* The AI answers with real commands for **your** system, and every command gets a risk label.
 - **Nothing runs by itself.** You press ▶ RUN or answer `y`. Commands that change your system always ask first, and dangerous ones ask twice.
-- **Learn while you use it.** There are 13 fixed lessons with exercises that you type yourself. DBash checks them, then gives a quiz and a cheat sheet. The AI explains and gives hints when you are stuck.
+- **Learn while you use it.** There are 13 fixed lessons with exercises that you type yourself. Glyph Bash checks them, then gives a quiz and a cheat sheet. The AI explains and gives hints when you are stuck.
 - **It is also just a terminal.** `ls -la`, `cd`, `sudo apt update`, `nano`, `htop` and `ssh` work like you expect.
 
 It is made for people who are new to Linux, or who want help without copying commands from random websites.
 
 <div align="center">
 
-![The DBash loading screen: it checks the terminal, the AI engine, your model, backups, lessons and updates](docs/img/splash.png)
+![The Glyph Bash loading screen: it checks the terminal, the AI engine, your model, backups, lessons and updates](docs/img/splash.png)
 
 </div>
 
-When DBash starts, it checks in about 2 seconds what you need: the terminal, the AI engine, your model, Timeshift, your lessons and updates. Anything that is missing gets **[ !! ]** and a hint, such as *no model yet · type hf*.
+When Glyph Bash starts, it checks in about 2 seconds what you need: the terminal, the AI engine, your model, Timeshift, your lessons and updates. Anything that is missing gets **[ !! ]** and a hint, such as *no model yet · type hf*.
 
-![DBash: a lesson in the Teacher role](docs/img/lesson.png)
+![Glyph Bash: a lesson in the Teacher role](docs/img/lesson.png)
 
 ## 🎓 Learn Linux: 13 checked lessons
 
-Type `learn` in DBash and pick a lesson. The **lessons are fixed and checked**: an AI does not make them up as it goes along.
+Type `learn` in Glyph Bash and pick a lesson. The **lessons are fixed and checked**: an AI does not make them up as it goes along.
 
-1. DBash shows one step: what it is, and the command to try.
-2. **You** type it. DBash runs it in the real terminal.
-3. DBash **checks the result itself**: Did it work? Are you in the right folder? Does the file exist now? Is the output right?
+1. Glyph Bash shows one step: what it is, and the command to try.
+2. **You** type it. Glyph Bash runs it in the real terminal.
+3. Glyph Bash **checks the result itself**: Did it work? Are you in the right folder? Does the file exist now? Is the output right?
 4. If it is right, you go to the next step. If not, you get a hint, and **👁 SHOW ME** puts the answer in the prompt.
 5. At the end there is a short quiz and a cheat sheet. The cheat sheet goes into your 📖 command book.
 
-| Quiz and cheat sheet | Full-screen programs inside DBash |
+| Quiz and cheat sheet | Full-screen programs inside Glyph Bash |
 |---|---|
 | ![quiz and cheat sheet](docs/img/quiz.png) | ![less in the terminal panel](docs/img/less.png) |
 
@@ -76,21 +76,21 @@ The lessons are plain data in [`src/js/lessons.js`](src/js/lessons.js). Every ch
 
 ## ✦ Features
 
-- **◆ Local AI.** It uses [llamafile](https://github.com/mozilla-ai/llamafile) models (Gemma 4, gpt-oss, Qwen3…) on your own GPU through Vulkan (AMD, NVIDIA or Intel). Type `hf` and DBash finds the best and newest models on Hugging Face that fit your GPU, then downloads the one you pick. The list of recommended models is [`data/models.json`](data/models.json) in this repository, so it can change without a new DBash version. `hf new` shows what is new (popular models of the last 3 months), and the **＋** next to your model buttons opens all of this with one click.
-- **▣ A real terminal.** It is one bash session: `cd` is remembered, output streams live, Ctrl+C stops a command, **Tab** completes file and folder names, and your own aliases from `~/.bash_aliases` work (their risk label follows what they really do). Full-screen programs (`nano`, `htop`, `less`, `ssh`) open in a panel inside DBash, and **◆ AI, LOOK** lets the AI read that screen.
+- **◆ Local AI.** It uses [llamafile](https://github.com/mozilla-ai/llamafile) models (Gemma 4, gpt-oss, Qwen3…) on your own GPU through Vulkan (AMD, NVIDIA or Intel). Type `hf` and Glyph Bash finds the best and newest models on Hugging Face that fit your GPU, then downloads the one you pick. The list of recommended models is [`data/models.json`](data/models.json) in this repository, so it can change without a new Glyph Bash version. `hf new` shows what is new (popular models of the last 3 months), and the **＋** next to your model buttons opens all of this with one click.
+- **▣ A real terminal.** It is one bash session: `cd` is remembered, output streams live, Ctrl+C stops a command, **Tab** completes file and folder names, and your own aliases from `~/.bash_aliases` work (their risk label follows what they really do). Full-screen programs (`nano`, `htop`, `less`, `ssh`) open in a panel inside Glyph Bash, and **◆ AI, LOOK** lets the AI read that screen.
 - **▶ Run all, AI reads along.** You can run every command of an answer at once. It pauses at anything that changes your system. Long output folds open with the error lines on top, and the AI reads the results.
-- **✎ File changes you can see.** When the AI wants to change a file, you first see the difference in colour. You answer `y`, `n`, `v` (view) or `e` (edit in nano). DBash keeps a backup, and ⟲ UNDO puts it back.
-- **⟲ Backup box.** Tick it before a change and DBash makes a Timeshift snapshot. Untick it when all is well. If not, press ⟲ ROLL BACK.
-- **✓ Package check.** Before an `apt install`, DBash checks that the package really exists in your sources, because small AI models sometimes invent package names.
-- **🧠 AI memory.** DBash shows how full the chat is (MEM %). Old output is trimmed first, and older messages are summarized.
+- **✎ File changes you can see.** When the AI wants to change a file, you first see the difference in colour. You answer `y`, `n`, `v` (view) or `e` (edit in nano). Glyph Bash keeps a backup, and ⟲ UNDO puts it back.
+- **⟲ Backup box.** Tick it before a change and Glyph Bash makes a Timeshift snapshot. Untick it when all is well. If not, press ⟲ ROLL BACK.
+- **✓ Package check.** Before an `apt install`, Glyph Bash checks that the package really exists in your sources, because small AI models sometimes invent package names.
+- **🧠 AI memory.** Glyph Bash shows how full the chat is (MEM %). Old output is trimmed first, and older messages are summarized.
 - **📖 Command book.** A cheat sheet for Debian, Ubuntu and Arch, plus your own commands, aliases and what you learned.
 - **🌐 Web search per chat.** This is off by default. Sources are listed, and links the AI made up are marked ⚠.
-- **⇪ Updates itself.** At every start, DBash checks GitHub for a new version. It only installs one after you answer `y`, and only when the sha256 checksum matches.
+- **⇪ Updates itself.** At every start, Glyph Bash checks GitHub for a new version. It only installs one after you answer `y`, and only when the sha256 checksum matches.
 - **▒ Retro look.** Pixel themes (Green, Amber, C64, IBM Blue…) and CRT effects. The fonts are built in, so nothing loads from the internet.
 
 ## 🔒 Safety first
 
-| Label | Meaning | What DBash does |
+| Label | Meaning | What Glyph Bash does |
 |-------|---------|-----------------|
 | **SAFE** | It only reads information | Runs right away |
 | **SUDO** | It changes your system | Always asks you first, and offers a backup |
@@ -101,7 +101,7 @@ The lessons are plain data in [`src/js/lessons.js`](src/js/lessons.js). Every ch
 - Your **sudo password** is typed in the terminal, invisible. It stays in memory only (15 minutes by default) and is never saved to disk.
 - Downloads and websites never open by themselves. Downloads only go inside your home folder.
 - File changes are written only after you agree, with a backup and ⟲ UNDO.
-- DBash's safety rules always come first, before your own notes and before the AI role.
+- Glyph Bash's safety rules always come first, before your own notes and before the AI role.
 
 More details are in [SECURITY.md](SECURITY.md).
 
@@ -113,13 +113,13 @@ You need a 64-bit PC with Linux (it is made and tested on **Debian 13 with KDE**
 2. Make it runnable and start it:
    ```bash
    chmod +x dbash-*.sh
-   ./dbash-*.sh --menu        # starts DBash and adds it to your start menu
+   ./dbash-*.sh --menu        # starts Glyph Bash and adds it to your start menu
    ```
    It needs no root, no installation and no FUSE. The first start unpacks it once into `~/.cache/dbash`.
-3. In DBash, type **`hf`** to download an AI model that fits your GPU (also in ⚙ → AI → ⤓ GET MODELS). Or type `learn` and start right away: the lessons work without AI.
+3. In Glyph Bash, type **`hf`** to download an AI model that fits your GPU (also in ⚙ → AI → ⤓ GET MODELS). Or type `learn` and start right away: the lessons work without AI.
 
-Do you prefer an AppImage? `DBash-<version>-x86_64.AppImage` is in the release too, but it cannot update itself.
-You can also get models without DBash: run [`scripts/dbash-get-models.sh`](scripts/dbash-get-models.sh).
+Do you prefer an AppImage? `Glyph Bash-<version>-x86_64.AppImage` is in the release too, but it cannot update itself.
+You can also get models without Glyph Bash: run [`scripts/dbash-get-models.sh`](scripts/dbash-get-models.sh).
 
 **To remove it:** run `./dbash-*.sh --remove` and delete the file. Your chats, models and backups in `~/DBash` stay until you delete them yourself.
 
@@ -140,7 +140,7 @@ scripts/build.sh                               # dist/: AppImage, dbash-<version
 python3 scripts/build-preview.py               # dist/DBash-preview.html: try the screen in any browser
 ```
 
-**To make a release:** put the new version in `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` and `src/js/core.js` (`DBASH_VERSIE`), add a section to [CHANGELOG.md](CHANGELOG.md), then push a tag such as `v0.4.1`. GitHub Actions builds everything and publishes the release, and DBash installations find it the next day.
+**To make a release:** put the new version in `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` and `src/js/core.js` (`DBASH_VERSIE`), add a section to [CHANGELOG.md](CHANGELOG.md), then push a tag such as `v0.4.1`. GitHub Actions builds everything and publishes the release, and Glyph Bash installations find it the next day.
 
 ### How it is put together
 
@@ -156,7 +156,7 @@ packaging/              header of the standalone .sh
 scripts/                build, preview, model downloader
 tests/                  npm test
 lessons/README.md       how to write a lesson
-data/models.json        the recommended AI models (DBash reads it from GitHub)
+data/models.json        the recommended AI models (Glyph Bash reads it from GitHub)
 docs/                   design notes
 ```
 
@@ -168,4 +168,4 @@ Bug reports, lesson ideas and pull requests are welcome. See [CONTRIBUTING.md](C
 
 ## Credits and license
 
-DBash is MIT licensed (see [LICENSE](LICENSE)). It is built with [Tauri](https://tauri.app), [xterm.js](https://xtermjs.org) (MIT) and [portable-pty](https://github.com/wezterm/wezterm) (MIT). The AI runs on [llamafile](https://github.com/mozilla-ai/llamafile) by Mozilla.ai. The models come from [Hugging Face](https://huggingface.co), and each one has its own license. The fonts are VT323, IBM Plex Mono, JetBrains Mono, Press Start 2P and Share Tech Mono (SIL OFL 1.1).
+Glyph Bash is MIT licensed (see [LICENSE](LICENSE)). It is built with [Tauri](https://tauri.app), [xterm.js](https://xtermjs.org) (MIT) and [portable-pty](https://github.com/wezterm/wezterm) (MIT). The AI runs on [llamafile](https://github.com/mozilla-ai/llamafile) by Mozilla.ai. The models come from [Hugging Face](https://huggingface.co), and each one has its own license. The fonts are VT323, IBM Plex Mono, JetBrains Mono, Press Start 2P and Share Tech Mono (SIL OFL 1.1).

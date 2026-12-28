@@ -1,14 +1,14 @@
-/* DBash · core.js: settings, storage and the terminal screen (lines, colours, copy and paste).
+/* Glyph Bash · core.js: settings, storage and the terminal screen (lines, colours, copy and paste).
    The first of the shared app files (see js/README.md for all of them). They run in a normal browser
-   as a preview (demo.js) and inside the DBash app, where real.js swaps in the real backend.
+   as a preview (demo.js) and inside the Glyph Bash app, where real.js swaps in the real backend.
    Most names in the code are Dutch (regel = line, voerUit = run, vraagAI = ask the AI). */
-const DBASH_VERSIE='0.4.7';
-const DBASH_REPO='DRetro83/DBash';   // GitHub owner/repo: used for "update DBash" (change it here if the repo moves)
+const DBASH_VERSIE='0.4.8';
+const DBASH_REPO='DRetro83/DBash';   // GitHub owner/repo: used for "update Glyph Bash" (change it here if the repo moves)
 const $=id=>document.getElementById(id);
 const out=$('out');
 
 const THEMAS={
-  'DBash':     {ok:'#9bb06a',warn:'#d8893a',err:'#c8503f',info:'#7aa6a0',bg:'#24201c',fg:'#d8c8a8',dim:'#8a7a62',accent:'#e0b030',glow:'rgba(216,200,168,.12)',bezel:'#3a342c',rood:'#9a2e40'},
+  'Glyph Bash':     {ok:'#9bb06a',warn:'#d8893a',err:'#c8503f',info:'#7aa6a0',bg:'#24201c',fg:'#d8c8a8',dim:'#8a7a62',accent:'#e0b030',glow:'rgba(216,200,168,.12)',bezel:'#3a342c',rood:'#9a2e40'},
   'Green':     {ok:'#66ff99',warn:'#ccff66',err:'#ff6655',info:'#33ccaa',bg:'#050a05',fg:'#33ff66',dim:'#1a8c38',accent:'#aaffbb',glow:'rgba(51,255,102,.55)'},
   'Amber':     {ok:'#ffd060',warn:'#ff8a00',err:'#ff5533',info:'#ffc890',bg:'#0d0700',fg:'#ffb000',dim:'#8a5f00',accent:'#ffd77a',glow:'rgba(255,176,0,.55)'},
   'White':     {ok:'#9ad48a',warn:'#e6b450',err:'#e06c6c',info:'#7fb4e6',bg:'#0a0a0c',fg:'#e8e8e8',dim:'#777',accent:'#ffffff',glow:'rgba(255,255,255,.4)'},
@@ -24,18 +24,18 @@ const opslag={
   set(k,v){GEHEUGEN[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
 };
 /* ---------- settings ---------- */
-const STD={thema:'DBash',frame:'venster',historie:true,font:"'IBM Plex Mono',monospace",size:17,scan:true,glow:true,flicker:false,type:true,splash:true,
+const STD={thema:'Glyph Bash',frame:'venster',historie:true,font:"'IBM Plex Mono',monospace",size:17,scan:true,glow:true,flicker:false,type:true,splash:true,
            model:'Qwen3.5-9B-Q5_K_S',url:'http://127.0.0.1:8080',gpu:true,think:false,taal:'en',kleur:true,dlmap:'~/DBash/Downloads',dlOpen:true,mmap:'~/DBash/Models',mOpen:true,lees:true,zoekregio:'',sudomodus:'15',ts_aan:false,deeluit:'ask',kennis:[],rol:'free',les:{nu:0,klaar:[]},ctx:'16384',runvraag:true,ts_ess:true,ts_dev:'',br1:'default',br2:'firefox-esr',br3:'none',mupd:'notify',mkeep:'1',oudOpen:false,tab:'ai',wizardKlaar:false,pins:['Qwen3.5-9B-Q5_K_S','gpt-oss-20b-mxfp4'],updstart:true,appupd:true,
            sys_send:true,sys_os:'Debian 13 (trixie)',sys_de:'KDE Plasma',sys_gpu:'AMD Radeon RX 9070 XT (16 GB)',sys_cpu:'AMD Ryzen 5 9600X',sys_ram:'32 GB',sys_extra:'Steam installed'};
 let S={...STD};STD.taal='auto';
-const OUDE_THEMAS={'Vhalron':'DBash','Groen':'Green','Wit':'White','IBM blauw':'IBM Blue'};
+const OUDE_THEMAS={'Vhalron':'Glyph Bash','DBash':'Glyph Bash','Groen':'Green','Wit':'White','IBM blauw':'IBM Blue'};
 try{Object.assign(S,JSON.parse(opslag.get('debhelp')||'{}'))}catch(e){}
 if(OUDE_THEMAS[S.thema])S.thema=OUDE_THEMAS[S.thema];
 if(!S.taalV3){S.taal='auto';S.taalV3=true}
 function bewaar(){opslag.set('debhelp',JSON.stringify(S))}
 
 function pasToe(){
-  const t={bezel:'#1b1a17',rood:'',...(THEMAS[S.thema]||THEMAS.DBash)}, r=document.documentElement.style;
+  const t={bezel:'#1b1a17',rood:'',...(THEMAS[S.thema]||THEMAS['Glyph Bash'])}, r=document.documentElement.style;
   if(!t.rood) t.rood=t.dim;
   if(!S.kleur){t.ok=t.fg;t.warn=t.accent;t.err=t.accent;t.info=t.dim;}
   for(const k in t) r.setProperty('--'+k,t[k]);
@@ -101,7 +101,7 @@ $('close').onclick=()=>$('panel').classList.remove('open');
 
 /* ---------- terminal output ---------- */
 // stay at the bottom while you are at the bottom, whatever is added (buttons, cards, folds);
-// when you scroll up to read, DBash leaves you there
+// when you scroll up to read, Glyph Bash leaves you there
 let plakt=true;
 out.addEventListener('scroll',()=>{plakt=out.scrollHeight-out.scrollTop-out.clientHeight<70});
 new MutationObserver(()=>{if(plakt)out.scrollTop=1e9}).observe(out,{childList:true,subtree:true,characterData:true});

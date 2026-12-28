@@ -1,4 +1,4 @@
-/* DBash · run.js: running commands: risk labels, y/n questions, RUN ALL, backup, explain. Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · run.js: running commands: risk labels, y/n questions, RUN ALL, backup, explain. Part of the shared app logic (see js/README.md). */
 /* ---------- risk of a command: SAFE (reads) · SUDO (changes the system) · DANGER ---------- */
 const WIJZIGT=/^(sudo\b|apt(-get)?\s+(install|remove|purge|upgrade|full-upgrade|dist-upgrade|autoremove)|dpkg\s+-(i|r|P)|rm\b|mv\b|cp\b|chmod\b|chown\b|ln\b|mkdir\b|tar\s+-?x|unzip\b|systemctl\s+(enable|disable|start|stop|restart|mask|unmask)|flatpak\s+(install|uninstall)|pacman\s+-(S|R|U)|yay\s+-S|snap\s+(install|remove|refresh)|do-release-upgrade|dpkg\s+--add-architecture|pip3?\s+install|update-grub|modprobe|update-initramfs|dpkg-reconfigure|grub-install|mkinitramfs|mount\b|umount\b|swapon|swapoff|usermod|useradd|userdel|groupadd|passwd|ufw\s+(enable|disable|allow|deny|reset)|sysctl\s+-w|timedatectl\s+set|hostnamectl\s+set|localectl\s+set|(e2)?fsck(\.\w+)?\s+(?!.*\s-n\b)|tee\b|truncate\b)/;
 const DANGER=/(\b(e2)?fsck(\.\w+)?\b(?![^|;&]*\s-n\b)|\brm\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*[rRf]|\bdd\s+|\bmkfs|\bwipefs\b|\bfdisk\b|\bparted\b|\bshred\b|--no-preserve-root|chmod\s+-R\s+777|>\s*\/dev\/(sd|nvme|hd)|:\(\)\s*\{|(curl|wget)[^|]*\|\s*(sudo\s+)?(ba)?sh\b|\bmv\s+\/\s|apt(-get)?\s+(remove|purge)\s+.*(linux-image|systemd|plasma|kde|libc6|sudo))/;
@@ -19,7 +19,7 @@ function simuleer(c){
     return{ok:true,out:'Reading package lists... Done\nBuilding dependency tree... Done\nSetting up '+m[3]+' ...'}}
   if(/^sudo apt update && sudo apt full-upgrade/.test(t))return{ok:true,out:'Hit:1 http://deb.debian.org/debian trixie InRelease\nReading package lists... Done\n3 packages can be upgraded.\nSetting up mesa-vulkan-drivers ...\nRemoving 2 unused packages...\nDel cached .deb files... Done\n✓ System is up to date and clean.'};
   if(/^sudo pacman -Syu/.test(t))return{ok:true,out:':: Synchronizing package databases...\n:: Starting full system upgrade...\n there is nothing to do\n==> finished: 12 packages removed from cache'};
-  if(/^ls\b/.test(t))return{ok:true,out:'DBash  Desktop  Documents  Downloads  Modellen  Music  Pictures  Videos'};
+  if(/^ls\b/.test(t))return{ok:true,out:'Glyph Bash  Desktop  Documents  Downloads  Modellen  Music  Pictures  Videos'};
   if(/^uname/.test(t))return{ok:true,out:'Linux debian 6.12.48-amd64 #1 SMP PREEMPT_DYNAMIC Debian x86_64 GNU/Linux'};
   if(/^(cat \/etc\/os-release|lsb_release)/.test(t))return{ok:true,out:'PRETTY_NAME="'+S.sys_os+'"'};
   return{ok:true,out:'(preview: no real output; the real app shows the actual output here)'};
@@ -68,7 +68,7 @@ async function stelRunVraag(el){
       if(a===null||NEE.includes(a)){if(!k.gedaan){k.gedaan=true;k.querySelector('.bknp').textContent='✕ not written'}break}
       if(typeof a==='object'){if(a.anders){inp.value=a.anders;inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))}return}
       if(a==='v'||a==='view'){toonHeel(k);continue}
-      if(a==='e'||a==='edit'){if(!window.bewerkInNano){regel('   Editing in nano works in the DBash app.','l-sys');continue}await bewerkKaart(k);continue}
+      if(a==='e'||a==='edit'){if(!window.bewerkInNano){regel('   Editing in nano works in the Glyph Bash app.','l-sys');continue}await bewerkKaart(k);continue}
       if(JA.includes(a)){await schrijfKaart(k);break}
     }
   }
@@ -189,7 +189,7 @@ function voerUit(c,bevestigd=false){
 /* ---------- backup ---------- */
 const BACKUP_SLEUTELS=['debhelp','debhelp-gesprekken','debhelp-mappen','dbash-downloads','dbash-modellen','dbash-cmdhist','dbash-boek','dbash-aliassen','dbash-log'];
 function maakBackup(){
-  const data={app:'DBash',versie:1,datum:new Date().toISOString(),data:{}};
+  const data={app:'Glyph Bash',versie:1,datum:new Date().toISOString(),data:{}};
   BACKUP_SLEUTELS.forEach(k=>{const v=opslag.get(k);if(v!==null)data.data[k]=v});
   const t=JSON.stringify(data,null,1);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='dbash-backup-'+data.datum.slice(0,10)+'.json';a.click();
@@ -201,10 +201,10 @@ function herstelBackup(file){
   const rd=new FileReader();
   rd.onload=()=>{
     let d;try{d=JSON.parse(rd.result)}catch(e){$('bk-msg').textContent='✗ Not a valid backup file.';return}
-    if(!d||d.app!=='DBash'||!d.data){$('bk-msg').textContent='✗ This is not a DBash backup.';return}
-    const m=$('bk-msg');m.innerHTML='';m.append('Backup from '+(d.datum||'?').slice(0,16).replace('T',' ')+'. This replaces your current DBash data. ');
+    if(!d||!['DBash','Glyph Bash'].includes(d.app)||!d.data){$('bk-msg').textContent='✗ This is not a Glyph Bash backup.';return}
+    const m=$('bk-msg');m.innerHTML='';m.append('Backup from '+(d.datum||'?').slice(0,16).replace('T',' ')+'. This replaces your current Glyph Bash data. ');
     const ja=document.createElement('button');ja.className='btn';ja.textContent='✓ YES, RESTORE';
-    ja.onclick=()=>{Object.entries(d.data).forEach(([k,v])=>{if(BACKUP_SLEUTELS.includes(k))opslag.set(k,v)});m.textContent='✓ Restored. Reloading…';regel('⤒ Backup restored. DBash restarts.','l-ok');setTimeout(()=>location.reload(),900)};
+    ja.onclick=()=>{Object.entries(d.data).forEach(([k,v])=>{if(BACKUP_SLEUTELS.includes(k))opslag.set(k,v)});m.textContent='✓ Restored. Reloading…';regel('⤒ Backup restored. Glyph Bash restarts.','l-ok');setTimeout(()=>location.reload(),900)};
     m.appendChild(ja);
   };
   rd.readAsText(file);

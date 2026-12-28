@@ -657,3 +657,13 @@ Overslaan mag. Opnieuw starten kan via `wizard` of ⚙ → AI → SETUP WIZARD.
 ## 12ac. Versie 0.4.5: alle modellen in één keer bijwerken
 - **⤓ N** in de kop van Models (alleen als er updates zijn) en het commando `models update`: één vraag, daarna werkt `updateAllModels` (real.js) de modellen één voor één bij met `updateModel(naam, false)`. Elk oud bestand gaat nog naar `old/`; aan het eind "N van M bijgewerkt".
 - **🔍 weg uit de kop van Models**: het stond over de getallen (`(7 · 44.3 GB · 5↑)`). Hugging Face blijft bereikbaar via de ＋ naast de modelknoppen en `hf`. Het aantal updates staat nu op de ⤓-knop in plaats van in de getallen.
+
+## 12ac. Versie 0.4.8: DBash heet nu Glyph Bash
+- **Nieuwe naam** (in de stijl van Glyph Stamp): op het laadscherm, in de titelbalk, de venstertitel, het startmenu, de AI-instructies, de lessen en alle meldingen.
+- **Laadscherm:** het pixellogo staat op twee regels, **GLYPH** met **BASH** gecentreerd eronder. Elke regel heeft zijn eigen goudverloop. Er zijn nieuwe pixelletters G, L, Y en P.
+- **Bewust niet hernoemd**, zodat niets stukgaat:
+  - de mappen `~/DBash/Models`, `Backups`, `Downloads` en `Learn`, plus `~/.config/dbash`;
+  - het updatebestand `dbash-x.y.z.sh` (oudere versies zoeken precies die naam) en `dbash-get-models.sh`;
+  - de interne markering van de terminal (`DBASH:`), de app-identifier en de GitHub-repo `DRetro83/DBash` (die past de gebruiker later zelf aan; GitHub stuurt dan door).
+- **Overgang:** het thema "DBash" heet nu "Glyph Bash" en wordt vanzelf omgezet. Oude back-ups (`app: "DBash"`) kun je nog terugzetten. Een startmenu-item met `Name=DBash` wordt nog herkend en hersteld.
+- README: een nieuwe banner en een nieuwe afbeelding van het laadscherm.

@@ -1,4 +1,4 @@
-/* DBash · files.js: file cards: the AI proposes a whole file, you see the difference and say y/n. Part of the shared app logic (see js/README.md). */
+/* Glyph Bash · files.js: file cards: the AI proposes a whole file, you see the difference and say y/n. Part of the shared app logic (see js/README.md). */
 /* ---------- file cards: the AI proposes a whole file, you see the difference ---------- */
 function diffRegels(a,b){
   const n=a.length,m=b.length;
@@ -86,7 +86,7 @@ function toonHeel(k){
   kop.onclick=()=>d.classList.toggle('open');d.append(kop,vol);
 }
 async function bewerkKaart(k){
-  if(!window.bewerkInNano){regel('Editing in nano works in the DBash app.','l-sys');return}
+  if(!window.bewerkInNano){regel('Editing in nano works in the Glyph Bash app.','l-sys');return}
   const nieuw=await bewerkInNano(k.dataset.pad,k.inhoud);if(nieuw===null)return;
   k.inhoud=nieuw.endsWith('\n')?nieuw:nieuw+'\n';tekenKaart(k);regel('✎ Your edit is in the card. Check the red and green lines again.','l-tl');
   return true;
@@ -104,7 +104,7 @@ async function schrijfKaart(k){
     logToevoegen({c:'⟲ undo '+pad,r:info.sudo?'sudo':'safe',ok:!!(h&&h.ok),gesprek:huidigId,uit:''})};
   lijn.appendChild(u);
   logToevoegen({c:'✎ '+pad,r:info.sudo?'sudo':'safe',ok:true,gesprek:huidigId,uit:(r.backup?'backup '+r.backup+'\n':'new file\n')+k.stat.tekst.slice(0,380)});
-  bewaarUitvoer('(DBash wrote the file '+pad+')',{ok:true,out:'Saved. Changes (- removed, + added):\n'+k.stat.tekst});
+  bewaarUitvoer('(Glyph Bash wrote the file '+pad+')',{ok:true,out:'Saved. Changes (- removed, + added):\n'+k.stat.tekst});
   return true;
 }
 function tekstMetTabellen(el,t){

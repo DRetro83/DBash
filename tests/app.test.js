@@ -1,7 +1,7 @@
 // Smoke tests of the screen (src/) in jsdom:
 //  - the browser preview loads without errors
 //  - the app mode loads with a fake backend (window.__TAURI__), and a lesson runs:
-//    DBash shows the step, runs what you type in the (fake) terminal, checks it and moves on
+//    Glyph Bash shows the step, runs what you type in the (fake) terminal, checks it and moves on
 //  - the self-update finds a newer GitHub release and refuses one without checksums
 // Run: npm test
 const test = require('node:test');
@@ -48,7 +48,7 @@ test('browser preview loads without errors', async () => {
   const { d, fouten } = maak(null);
   await wacht(800);
   assert.deepStrictEqual(fouten, []);
-  assert.match(d.getElementById('title').textContent, /DBASH/);
+  assert.match(d.getElementById('title').textContent, /GLYPH BASH/);
   assert.ok(d.getElementById('bk'), 'the BACKUP box is in the footer');
 });
 
@@ -158,7 +158,7 @@ test('app mode: update check finds a newer release, but needs checksums', async 
   w.NEP_RELEASE = { tag_name: 'v9.9.9', body: '- better lessons', assets: [{ name: 'dbash-9.9.9.sh', browser_download_url: 'https://github.com/x/y/releases/download/v9.9.9/dbash-9.9.9.sh' }] };
   await typ(w, d, 'update');
   await wacht(400);
-  assert.match(tekst(d), /DBash 9\.9\.9 is available/);
+  assert.match(tekst(d), /Glyph Bash 9\.9\.9 is available/);
   assert.match(tekst(d), /no dbash-9\.9\.9\.sh with a SHA256SUMS file/);
   assert.ok(!log.some(([c]) => c === 'app_update'), 'nothing is downloaded without checksums');
   w.NEP_RELEASE = { tag_name: 'v0.3.9', assets: [] };
