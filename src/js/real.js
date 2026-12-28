@@ -247,7 +247,7 @@
     if (S.model === naam && aiKlaar) { const b = await vraagJN('Reload the AI with the new version now? [Y/n] ', { keys: [...JA, ...NEE], def: 'y' }); if (JA.includes(b)) wisselModel(naam) }
     toonLijst(); return true;
   };
-  // ⤓ N at Models (or "models update"): every model with an update, one after the other, one question
+  // UPDATE ALL under Models (or "models update"): every model with an update, one after the other, one question
   window.updateAllModels = async function () {
     const l = laadModellen().filter(m => m.update && m.hfUpd && m.pad);
     if (!l.length) { regel('All models are up to date. (Click ⟳ at Models to check again.)', 'l-ok'); return }

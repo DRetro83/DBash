@@ -2,6 +2,10 @@
 
 The release workflow uses the section of a version as its release notes, and DBash shows the first lines when it offers an update. Keep them short.
 
+## 0.4.7
+
+- **UPDATE ALL is a clear button now:** its own line under Models in 💬, with the number of models and the size (e.g. "⤓ UPDATE ALL (3 · 16.3 GB)"). Before, a small ⤓ and the number were squeezed into the header over the sizes.
+
 ## 0.4.6
 
 The same as 0.4.5: its release could not be built because the tag pointed at the wrong commit.
